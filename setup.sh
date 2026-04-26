@@ -47,10 +47,10 @@ backup_and_link() {
 }
 
 # Definir la ruta base donde están almacenados los dotfiles
-DOTFILES_DIR=~/dotfiles
+DOTFILES_DIR=~/.dotfiles
 
 # Crear enlaces simbólicos para los archivos y directorios
-backup_and_link $DOTFILES_DIR/.bashrc ~/.bashrc
+# backup_and_link $DOTFILES_DIR/.bashrc ~/.bashrc
 backup_and_link $DOTFILES_DIR/.gitconfig ~/.gitconfig
 backup_and_link $DOTFILES_DIR/.p10k.zsh ~/.p10k.zsh
 backup_and_link $DOTFILES_DIR/powerlevel10k ~/powerlevel10k
@@ -60,14 +60,14 @@ backup_and_link $DOTFILES_DIR/.config/Code/User/keybindings.json ~/.config/Code/
 backup_and_link $DOTFILES_DIR/.config/Code/User/settings.json ~/.config/Code/User/settings.json
 backup_and_link "$DOTFILES_DIR/bin" ~/bin
 backup_and_link "$DOTFILES_DIR/.config/nvim" ~/.config/nvim
-backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3
-backup_and_link "$DOTFILES_DIR/.config/i3blocks" ~/.config/i3blocks
+# backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3
+# backup_and_link "$DOTFILES_DIR/.config/i3blocks" ~/.config/i3blocks
 backup_and_link "$DOTFILES_DIR/.config/kitty" ~/.config/kitty
 backup_and_link "$DOTFILES_DIR/.config/tmux-powerline" ~/.config/tmux-powerline
 backup_and_link "$DOTFILES_DIR/.config/zathura" ~/.config/zathura
 backup_and_link "$DOTFILES_DIR/.config/emacs" ~/.config/emacs
-backup_and_link "$DOTFILES_DIR/.config/conky" ~/.config/conky
-backup_and_link "$DOTFILES_DIR/.config/copyq/themes" ~/.config/copyq/themes
+# backup_and_link "$DOTFILES_DIR/.config/conky" ~/.config/conky
+# backup_and_link "$DOTFILES_DIR/.config/copyq/themes" ~/.config/copyq/themes
 
 
 echo

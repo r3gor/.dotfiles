@@ -15,8 +15,9 @@ set conceallevel=2
 set ignorecase
 set smartcase
 
-set listchars=tab:▸-,trail:·,eol:↲,space:·
-set list
+"set listchars=tab:▸-,trail:·,eol:↲,space:·
+"set list
+set nolist
  
 let &t_SI = "\e[6 q"
 let &t_EI = "\e[2 q"
@@ -75,7 +76,6 @@ let g:seoul256_background = 233 " Range:   233 (darkest) ~ 239 (lightest)
 colo seoul256
 highlight StatusLine ctermfg=18 ctermbg=white guifg=#003366 guibg=#ffffff
 " highlight StatusLineNC ctermfg=gray ctermbg=darkgray guifg=#808080 guibg=#303030
-
 " fzf
 let g:fzf_layout = { 'down': '~40%' }
 
