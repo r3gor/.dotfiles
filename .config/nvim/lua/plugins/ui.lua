@@ -2,29 +2,6 @@ return {
   {
     "akinsho/bufferline.nvim",
     enabled = false,
-    keys = {
-      { "[b", "<cmd>BufferLineMovePrev<cr>", desc = "Move prev buffer" },
-      { "]b", "<cmd>BufferLineMoveNext<cr>", desc = "Move next buffer" },
-    },
-    opts = {
-      options = {
-        offsets = {
-          {
-            filetype = "NvimTree",
-            text = "File Explorer",
-            highlight = "Directory",
-            text_align = "center",
-          },
-          {
-            filetype = "neo-tree",
-            text = "File Explorer",
-            highlight = "Directory",
-            text_align = "center",
-          },
-        },
-        separator_style = "slant",
-      },
-    },
   },
   {
     "rcarriga/nvim-notify",
@@ -76,35 +53,15 @@ return {
   },
   {
     "b0o/incline.nvim",
-    -- enabled = false,
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
     event = "BufReadPre",
     priority = 1200,
     opts = {
-      -- highlight = {
-      --   groups = {
-      --     InclineNormal = { guibg = "#a5a02a", guifg = "#1a1a1a" },
-      --     InclineNormalNC = { guifg = "#5B6E74", guibg = "#1A1B26" },
-      --   },
-      -- },
-      -- window = { margin = { vertical = 0, horizontal = 1 } },
       hide = {
         cursorline = true,
       },
-      -- render = function(props)
-      --   local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
-      --   if vim.bo[props.buf].modified then
-      --     filename = "[+] " .. filename
-      --   end
-      --
-      --   -- local icon, color = require("nvim-web-devicons").get_icon_color(filename)
-      --   -- return { { icon, guifg = color }, { " " }, { filename } }
-      --   return { {}, { " " }, { filename } }
-      -- end,
-
-      -- Version 2
       window = {
         padding = 0,
         margin = {
@@ -112,26 +69,14 @@ return {
           vertical = 0,
         },
         placement = {
-          -- vertical = "top",
-          -- horizontal = "right",
           vertical = "bottom",
           horizontal = "right",
         },
         width = "fill",
       },
-      -- ignore = {
-      --   buftypes = {},
-      --   filetypes = {},
-      --   floating_wins = false,
-      --   unlisted_buffers = false,
-      --   wintypes = {},
-      -- },
       highlight = {
         groups = {
           InclineNormal = {
-            -- guifg = "", -- Color de texto activo
-            -- guibg = "#5f87af", -- Color de fondo activo
-            -- guifg = "#bbc2cf", -- Color de texto inactivo
             guifg = "#fff", -- Color de texto inactivo
             guibg = "#282c34", -- Color de fondo inactivo
             gui = "bold",
@@ -195,36 +140,6 @@ return {
     "nvimdev/dashboard-nvim",
     event = "VimEnter",
     opts = function()
-      local logo1 = [[
-                  ______________                                
-            ,===:'.,            `-._                            
-                  `:.`---.__         `-._                       
-                    `:.     `--.         `.                     
-                      \.        `.         `.                   
-              (,,(,    \.         `.   ____,-`.,                
-          (,'     `/   \.   ,--.___`.'                          
-      ,  ,'  ,--.  `,   \.;'         `                          
-        `{D, {    \  :    \;                                    
-          V,,'    /  /    //                                    
-          j;;    /  ,' ,-//.    ,---.      ,                    
-          \;'   /  ,' /  _  \  /  _  \   ,'/                    
-                \   `'  / \  `'  / \  `.' /                     
-                `.___,'   `.__,'   `.__,'                       
-                                                                
-                        @rogrp6                                 
-
-      ]]
-
-      local logo2 = [[
-                                            ________
-    ______________ _______ _________________ __  ___/
-    __  ___/_  __ \__  __ `/__  ___/___  __ \_  __ \ 
-    _  /    / /_/ /_  /_/ / _  /    __  /_/ // /_/ / 
-    /_/     \____/ _\__, /  /_/     _  .___/ \____/  
-                  /____/           /_/              
-
-      ]]
-
       local logo4 = [[
 ~ reggi6 ~
       ]]
@@ -270,67 +185,67 @@ return {
       return opts
     end,
   },
-  {
-    "karb94/neoscroll.nvim",
-    opts = {
-      -- easing_function = "quadratic",
-      easing = "sine",
-      performance_mode = false,
-      --
-      -- stop_eof = false,
-      -- respect_scrolloff = true,
-    },
-    config = function()
-      local neoscroll = require("neoscroll")
-      local duration = 80
-
-      -- Configurar keymaps personalizados
-      local keymap = {
-        ["<C-u>"] = function()
-          neoscroll.ctrl_u({ duration = duration })
-        end,
-        ["<C-d>"] = function()
-          neoscroll.ctrl_d({ duration = duration })
-        end,
-        ["<C-b>"] = function()
-          neoscroll.ctrl_b({ duration = 450 })
-        end,
-        ["<C-f>"] = function()
-          neoscroll.ctrl_f({ duration = 450 })
-        end,
-        ["<C-y>"] = function()
-          neoscroll.scroll(-0.1, { move_cursor = false, duration = 40 })
-        end,
-        ["<C-e>"] = function()
-          neoscroll.scroll(0.1, { move_cursor = false, duration = 40 })
-        end,
-        ["zt"] = function()
-          neoscroll.zt({ half_win_duration = duration })
-        end,
-        ["zz"] = function()
-          neoscroll.zz({ half_win_duration = duration })
-        end,
-        ["zb"] = function()
-          neoscroll.zb({ half_win_duration = duration })
-        end,
-      }
-
-      local modes = { "n", "v", "x" }
-      for key, func in pairs(keymap) do
-        vim.keymap.set(modes, key, func)
-      end
-    end,
-    enabled = true,
-  },
-  {
-    "Aasim-A/scrollEOF.nvim",
-    event = { "CursorMoved", "WinScrolled" },
-    opts = {
-      insert_mode = true,
-      floating = false,
-    },
-    enabled = true,
-  },
+  -- {
+  --   "karb94/neoscroll.nvim",
+  --   opts = {
+  --     -- easing_function = "quadratic",
+  --     easing = "sine",
+  --     performance_mode = false,
+  --     --
+  --     -- stop_eof = false,
+  --     -- respect_scrolloff = true,
+  --   },
+  --   config = function()
+  --     local neoscroll = require("neoscroll")
+  --     local duration = 80
+  --
+  --     -- Configurar keymaps personalizados
+  --     local keymap = {
+  --       ["<C-u>"] = function()
+  --         neoscroll.ctrl_u({ duration = duration })
+  --       end,
+  --       ["<C-d>"] = function()
+  --         neoscroll.ctrl_d({ duration = duration })
+  --       end,
+  --       ["<C-b>"] = function()
+  --         neoscroll.ctrl_b({ duration = 450 })
+  --       end,
+  --       ["<C-f>"] = function()
+  --         neoscroll.ctrl_f({ duration = 450 })
+  --       end,
+  --       ["<C-y>"] = function()
+  --         neoscroll.scroll(-0.1, { move_cursor = false, duration = 40 })
+  --       end,
+  --       ["<C-e>"] = function()
+  --         neoscroll.scroll(0.1, { move_cursor = false, duration = 40 })
+  --       end,
+  --       ["zt"] = function()
+  --         neoscroll.zt({ half_win_duration = duration })
+  --       end,
+  --       ["zz"] = function()
+  --         neoscroll.zz({ half_win_duration = duration })
+  --       end,
+  --       ["zb"] = function()
+  --         neoscroll.zb({ half_win_duration = duration })
+  --       end,
+  --     }
+  --
+  --     local modes = { "n", "v", "x" }
+  --     for key, func in pairs(keymap) do
+  --       vim.keymap.set(modes, key, func)
+  --     end
+  --   end,
+  --   enabled = true,
+  -- },
+  -- {
+  --   "Aasim-A/scrollEOF.nvim",
+  --   event = { "CursorMoved", "WinScrolled" },
+  --   opts = {
+  --     insert_mode = true,
+  --     floating = false,
+  --   },
+  --   enabled = true,
+  -- },
   {
     "nvim-lualine/lualine.nvim",
     opts = function()
