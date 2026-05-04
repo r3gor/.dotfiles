@@ -155,7 +155,7 @@ return {
         end,
       })
       require("no-clown-fiesta").setup({
-        transparent = true, -- Enable this to disable the bg color
+        transparent = false, -- Enable this to disable the bg color
       })
     end,
   },

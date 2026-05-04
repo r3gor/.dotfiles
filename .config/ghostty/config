@@ -1,0 +1,13 @@
+# theme = Zenwritten Dark
+# theme = iTerm2 Default
+# theme = GitHub Dark High Contrast
+# theme = Twilight
+# theme = Xcode Dark hc
+theme = Ayu
+font-size = 18
+background-blur-radius = 20
+mouse-hide-while-typing = true
+window-decoration = true
+macos-option-as-alt = true
+background-opacity = 0.7
+background-blur-radius = 20

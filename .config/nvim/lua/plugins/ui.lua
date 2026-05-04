@@ -1,5 +1,39 @@
 return {
   {
+    "folke/flash.nvim",
+    enabled = false,
+  },
+  {
+    "folke/snacks.nvim",
+    opts = {
+      dashboard = {
+        preset = {
+          header = "~ reggi6 ~",
+          keys = {
+            { icon = " ", key = "s", desc = "Restore Session", action = ':lua require("persistence").load()' },
+            { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+            {
+              icon = " ",
+              key = "c",
+              desc = "Config",
+              action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+            },
+            { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+          },
+        },
+      },
+      explorer = {
+        enabled = false,
+      },
+    },
+    keys = {
+      { "<leader>fe", false },
+      { "<leader>fE", false },
+      { "<leader>E", false },
+      { "<leader>e", false },
+    },
+  },
+  {
     "akinsho/bufferline.nvim",
     enabled = false,
   },
@@ -136,55 +170,6 @@ return {
       end,
     },
   },
-  {
-    "nvimdev/dashboard-nvim",
-    event = "VimEnter",
-    opts = function()
-      local logo4 = [[
-~ reggi6 ~
-      ]]
-
-      local logo = string.rep("\n", 4) .. logo4 .. "\n\n"
-
-      local opts = {
-        theme = "doom",
-        hide = {
-          -- this is taken care of by lualine
-          -- enabling this messes up the actual laststatus setting after loading a file
-          statusline = false,
-        },
-        config = {
-          header = vim.split(logo, "\n"),
-        -- stylua: ignore
-        center = {
-            { action = 'lua require("persistence").load()',                      desc = " Restore Session", icon = " ", key = "s" },
-            -- { action = require("lazyvim").pick.telescope("files"),               desc = " Find File",       icon = " ", key = "f" },
-          -- { action = "ene | startinsert",                                        desc = " New File",        icon = " ", key = "n" },
-          -- { action = "Telescope oldfiles",                                       desc = " Recent Files",    icon = " ", key = "r" },
-          { action = "Telescope live_grep",                                      desc = " Find Text",       icon = " ", key = "g" },
-          { action = [[lua LazyVim.telescope.config_files()()]], desc = " Config",          icon = " ", key = "c" },
-          -- { action = "LazyExtras",                                               desc = " Lazy Extras",     icon = " ", key = "x" },
-          -- { action = "Lazy",                                                     desc = " Lazy",            icon = "󰒲 ", key = "l" },
-          { action = "qa",                                                       desc = " Quit",            icon = " ", key = "q" },
-        },
-          footer = {},
-        },
-      }
-
-      -- close Lazy and re-open when the dashboard is ready
-      if vim.o.filetype == "lazy" then
-        vim.cmd.close()
-        vim.api.nvim_create_autocmd("User", {
-          pattern = "DashboardLoaded",
-          callback = function()
-            require("lazy").show()
-          end,
-        })
-      end
-
-      return opts
-    end,
-  },
   -- {
   --   "karb94/neoscroll.nvim",
   --   opts = {
@@ -290,25 +275,25 @@ return {
         {
           function() return require("noice").api.status.command.get() end,
           cond = function() return package.loaded["noice"] and require("noice").api.status.command.has() end,
-          color = function() return LazyVim.ui.fg("Statement") end,
+          color = function() return { fg = Snacks.util.color("Statement") } end,
         },
         -- stylua: ignore
         {
           function() return require("noice").api.status.mode.get() end,
           cond = function() return package.loaded["noice"] and require("noice").api.status.mode.has() end,
-          color = function() return LazyVim.ui.fg("Constant") end,
+          color = function() return { fg = Snacks.util.color("Constant") } end,
         },
         -- stylua: ignore
         {
           function() return "  " .. require("dap").status() end,
           cond = function() return package.loaded["dap"] and require("dap").status() ~= "" end,
-          color = function() return LazyVim.ui.fg("Debug") end,
+          color = function() return { fg = Snacks.util.color("Debug") } end,
         },
         -- stylua: ignore
         {
           require("lazy.status").updates,
           cond = require("lazy.status").has_updates,
-          color = function() return LazyVim.ui.fg("Special") end,
+          color = function() return { fg = Snacks.util.color("Special") } end,
         },
             {
               "diff",
@@ -385,32 +370,32 @@ return {
     "folke/edgy.nvim",
     enabled = false,
   },
-  {
-    "nvim-treesitter/nvim-treesitter-context",
-    event = "VeryLazy",
-    opts = function()
-      local tsc = require("treesitter-context")
-
-      LazyVim.toggle.map("<leader>ut", {
-        name = "Treesitter Context",
-        get = tsc.enabled,
-        set = function(state)
-          if state then
-            tsc.enable()
-          else
-            tsc.disable()
-          end
-        end,
-      })
-
-      return {
-        mode = "topline",
-        separator = "-",
-        trim_scope = "inner",
-        max_lines = 3,
-      }
-    end,
-  },
+  -- {
+  --   "nvim-treesitter/nvim-treesitter-context",
+  --   event = "VeryLazy",
+  --   opts = function()
+  --     local tsc = require("treesitter-context")
+  --
+  --     Snacks.toggle.map("<leader>ut", {
+  --       name = "Treesitter Context",
+  --       get = tsc.enabled,
+  --       set = function(state)
+  --         if state then
+  --           tsc.enable()
+  --         else
+  --           tsc.disable()
+  --         end
+  --       end,
+  --     })
+  --
+  --     return {
+  --       mode = "topline",
+  --       separator = "-",
+  --       trim_scope = "inner",
+  --       max_lines = 3,
+  --     }
+  --   end,
+  -- },
   {
     "lukas-reineke/indent-blankline.nvim",
     enabled = false,

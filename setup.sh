@@ -46,31 +46,57 @@ backup_and_link() {
   echo "✅  $linkname"
 }
 
+clone_zsh_plugin() {
+  local repo="$1"
+  local target="$2"
+
+  if [ -d "$target/.git" ]; then
+    echo "☑️ $target"
+    return
+  fi
+
+  if [ -e "$target" ]; then
+    echo "⚠️  Exists but is not a git checkout. $target"
+    return
+  fi
+
+  git clone --depth 1 --recurse-submodules "$repo" "$target"
+}
+
+install_zsh_plugins() {
+  local plugin_dir="$DOTFILES_DIR/.config/zsh/plugins"
+
+  mkdir -p "$plugin_dir"
+  clone_zsh_plugin https://github.com/marlonrichert/zsh-autocomplete.git "$plugin_dir/zsh-autocomplete"
+  clone_zsh_plugin https://github.com/Aloxaf/fzf-tab.git "$plugin_dir/fzf-tab"
+}
+
 # Definir la ruta base donde están almacenados los dotfiles
-DOTFILES_DIR=~/dotfiles
+DOTFILES_DIR=~/.dotfiles
 
 # Crear enlaces simbólicos para los archivos y directorios
-backup_and_link $DOTFILES_DIR/.bashrc ~/.bashrc
-backup_and_link $DOTFILES_DIR/.gitconfig ~/.gitconfig
-backup_and_link $DOTFILES_DIR/.p10k.zsh ~/.p10k.zsh
-backup_and_link $DOTFILES_DIR/powerlevel10k ~/powerlevel10k
+# backup_and_link $DOTFILES_DIR/.bashrc ~/.bashrc
+# backup_and_link $DOTFILES_DIR/.gitconfig ~/.gitconfig
+# backup_and_link $DOTFILES_DIR/.p10k.zsh ~/.p10k.zsh
+# backup_and_link $DOTFILES_DIR/powerlevel10k ~/powerlevel10k
 backup_and_link $DOTFILES_DIR/.tmux.conf ~/.tmux.conf
-backup_and_link $DOTFILES_DIR/.zshrc ~/.zshrc
-backup_and_link $DOTFILES_DIR/.config/Code/User/keybindings.json ~/.config/Code/User/keybindings.json
-backup_and_link $DOTFILES_DIR/.config/Code/User/settings.json ~/.config/Code/User/settings.json
-backup_and_link "$DOTFILES_DIR/bin" ~/bin
+# backup_and_link $DOTFILES_DIR/.zshrc ~/.zshrc
+# backup_and_link $DOTFILES_DIR/.config/Code/User/keybindings.json ~/.config/Code/User/keybindings.json
+# backup_and_link $DOTFILES_DIR/.config/Code/User/settings.json ~/.config/Code/User/settings.json
+# backup_and_link "$DOTFILES_DIR/bin" ~/bin
 backup_and_link "$DOTFILES_DIR/.config/nvim" ~/.config/nvim
-backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3
-backup_and_link "$DOTFILES_DIR/.config/i3blocks" ~/.config/i3blocks
-backup_and_link "$DOTFILES_DIR/.config/kitty" ~/.config/kitty
-backup_and_link "$DOTFILES_DIR/.config/tmux-powerline" ~/.config/tmux-powerline
-backup_and_link "$DOTFILES_DIR/.config/zathura" ~/.config/zathura
-backup_and_link "$DOTFILES_DIR/.config/emacs" ~/.config/emacs
-backup_and_link "$DOTFILES_DIR/.config/conky" ~/.config/conky
-backup_and_link "$DOTFILES_DIR/.config/copyq/themes" ~/.config/copyq/themes
+backup_and_link "$DOTFILES_DIR/.config/zsh" ~/.config/zsh
+install_zsh_plugins
+# backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3
+# backup_and_link "$DOTFILES_DIR/.config/i3blocks" ~/.config/i3blocks
+# backup_and_link "$DOTFILES_DIR/.config/kitty" ~/.config/kitty
+# backup_and_link "$DOTFILES_DIR/.config/tmux-powerline" ~/.config/tmux-powerline
+# backup_and_link "$DOTFILES_DIR/.config/zathura" ~/.config/zathura
+# backup_and_link "$DOTFILES_DIR/.config/emacs" ~/.config/emacs
+# backup_and_link "$DOTFILES_DIR/.config/conky" ~/.config/conky
+# backup_and_link "$DOTFILES_DIR/.config/copyq/themes" ~/.config/copyq/themes
 
 
 echo
 echo "Done."
-
 
