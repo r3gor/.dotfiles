@@ -75,16 +75,19 @@ install_zsh_plugins() {
 DOTFILES_DIR=~/.dotfiles
 
 # Crear enlaces simbólicos para los archivos y directorios
-# backup_and_link $DOTFILES_DIR/.bashrc ~/.bashrc
-# backup_and_link $DOTFILES_DIR/.gitconfig ~/.gitconfig
+backup_and_link $DOTFILES_DIR/.bashrc ~/.bashrc
+backup_and_link $DOTFILES_DIR/.gitconfig ~/.gitconfig
 # backup_and_link $DOTFILES_DIR/.p10k.zsh ~/.p10k.zsh
 # backup_and_link $DOTFILES_DIR/powerlevel10k ~/powerlevel10k
+backup_and_link $DOTFILES_DIR/.profile ~/.profile
 backup_and_link $DOTFILES_DIR/.tmux.conf ~/.tmux.conf
-# backup_and_link $DOTFILES_DIR/.zshrc ~/.zshrc
+backup_and_link $DOTFILES_DIR/.zprofile ~/.zprofile
+backup_and_link $DOTFILES_DIR/.zshrc ~/.zshrc
 # backup_and_link $DOTFILES_DIR/.config/Code/User/keybindings.json ~/.config/Code/User/keybindings.json
 # backup_and_link $DOTFILES_DIR/.config/Code/User/settings.json ~/.config/Code/User/settings.json
 # backup_and_link "$DOTFILES_DIR/bin" ~/bin
 backup_and_link "$DOTFILES_DIR/.config/nvim" ~/.config/nvim
+backup_and_link "$DOTFILES_DIR/.config/starship.toml" ~/.config/starship.toml
 backup_and_link "$DOTFILES_DIR/.config/zsh" ~/.config/zsh
 install_zsh_plugins
 # backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3
@@ -99,4 +102,3 @@ install_zsh_plugins
 
 echo
 echo "Done."
-

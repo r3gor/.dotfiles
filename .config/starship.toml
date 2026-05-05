@@ -1,0 +1,36 @@
+[character]
+success_symbol = "[❯](bold green)" 
+vicmd_symbol = "[❮](bold yellow)"
+
+# [status]
+# disabled = false
+#
+# [line_break]
+# disabled = false
+#
+# [cmd_duration]
+# disabled = false
+#
+# [git_branch]
+# symbol = "🌱 "
+#
+# [git_status]
+# disabled = false
+#
+# [username]
+# show_always = false
+#
+# [hostname]
+# disabled = true
+#
+# [directory]
+# truncation_length = 3
+#
+# [time]
+# disabled = true
+#
+# [custom.vi_mode]
+# when = '[[ "$ZSH_VI_MODE" != "" ]]'
+# command = 'echo $ZSH_VI_MODE'
+# format = '[$output]($style) '
+# style = "bold yellow"
