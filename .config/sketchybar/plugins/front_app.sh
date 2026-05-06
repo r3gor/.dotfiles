@@ -1,10 +1,11 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
-# Some events send additional information specific to the event in the $INFO
-# variable. E.g. the front_app_switched event sends the name of the newly
-# focused application in the $INFO variable:
-# https://felixkratz.github.io/SketchyBar/config/events#events-and-scripting
+source "$CONFIG_DIR/colors.sh"
 
-if [ "$SENDER" = "front_app_switched" ]; then
-  sketchybar --set "$NAME" label="$INFO"
+if [ "$SENDER" = "front_app_switched" ] && [ "$INFO" != "" ]; then
+  APP="$INFO"
+else
+  APP="$(osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true' 2>/dev/null)"
 fi
+
+sketchybar --set "$NAME" label="$APP" label.color="$FG"

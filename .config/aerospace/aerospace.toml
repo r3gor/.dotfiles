@@ -21,11 +21,11 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # Run Sketchybar together with AeroSpace
 # sketchybar has a built-in detection of already running process,
 # so it won't be run twice on AeroSpace restart
-after-startup-command = ['exec-and-forget sketchybar', 'exec-and-forget borders']
+after-startup-command = ['exec-and-forget /opt/homebrew/bin/sketchybar', 'exec-and-forget borders']
 
 # Notify Sketchybar about workspace change
 exec-on-workspace-change = ['/bin/bash', '-c',
-    'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+    '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
 ]
 
 
@@ -34,13 +34,13 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 
 [gaps]
   inner = { horizontal = 12, vertical = 12 }
-  outer.left = 12
-  outer.right = 12
+  outer.left = 16
+  outer.right =  16
   outer.bottom = 12
   outer.top = [
     { monitor."Built-in Retina Display" = 12 },
-    { monitor."27R83U" = 52 },
-    52,
+    { monitor."27R83U" = 48 },
+    48,
   ]
 
 [mode.main.binding]
@@ -54,7 +54,10 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-enter = 'exec-and-forget open -na /Applications/Ghostty.app'
     alt-o = 'exec-and-forget open -a Finder'
 
-    alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+    alt-shift-tab = [
+      'move-workspace-to-monitor --wrap-around next',
+      'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change'
+    ]
 
     # i3 wraps focus by default
     alt-h = 'focus --boundaries-action wrap-around-the-workspace left'
@@ -75,7 +78,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 
     alt-s = 'layout v_accordion' # 'layout stacking' in i3
     alt-w = 'layout h_accordion' # 'layout tabbed' in i3
-    alt-e = 'layout tiles horizontal vertical' # 'layout toggle split' in i3
+    alt-t = 'layout tiles horizontal vertical' # 'layout toggle split' in i3
 
     # alt-shift-space = 'layout floating tiling' # 'floating toggle' in i3
     # cmd-shift-space = [
@@ -150,8 +153,60 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 
 [[on-window-detected]]
   if.app-id = "com.apple.finder"
-  run = "layout floating"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1000, 700)\""'
+  ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.Preview"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1100, 760)\""'
+  ]
+
+[[on-window-detected]]
+  if.app-id = "com.apple.iCal"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1100, 760)\""'
+  ]
+
+[[on-window-detected]]
+  if.app-id = "com.apple.systempreferences"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1000, 720)\""'
+  ]
+
+[[on-window-detected]]
+  if.app-id = "com.apple.ActivityMonitor"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1000, 720)\""'
+  ]
+
+[[on-window-detected]]
+  if.app-id = "com.apple.calculator"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(420, 560)\""'
+  ]
+
+[[on-window-detected]]
+  if.app-id = "com.apple.AppStore"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1100, 760)\""'
+  ]
+
+[[on-window-detected]]
+  if.app-id = "com.apple.Dictionary"
+  run = [
+    "layout floating",
+    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(900, 650)\""'
+  ]
+
+[[on-window-detected]]
+  if.app-id = "com.apple.archiveutility"
   run = "layout floating"
