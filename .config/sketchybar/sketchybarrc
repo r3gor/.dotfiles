@@ -108,10 +108,13 @@ sketchybar --add item front_app left \
   --set front_app \
     display=active \
     icon.drawing=off \
+    drawing=on \
     label.color="$ACTIVE_SPACE" \
     label.max_chars=36 \
+    update_freq=1 \
+    updates=on \
     script="$PLUGIN_DIR/front_app.sh" \
-  --subscribe front_app front_app_switched
+  --subscribe front_app front_app_switched aerospace_workspace_change
 
 sketchybar --add bracket spaces.internal '/space\.internal\..*/' \
   --set spaces.internal \
@@ -134,6 +137,7 @@ sketchybar --add bracket spaces.external '/space\.external\..*/' \
 sketchybar --add bracket active_app front_app \
   --set active_app \
     display=active \
+    background.drawing=off \
     background.color="$SECTION_BG" \
     background.corner_radius=9 \
     background.height=28 \
