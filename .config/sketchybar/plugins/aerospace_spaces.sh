@@ -39,12 +39,6 @@ if [ -z "$internal_workspaces" ] && [ -z "$external_workspaces" ]; then
   external_workspaces="$(seq 6 10)"
 fi
 
-if [ -n "$external_workspaces" ]; then
-  sketchybar --set external_display drawing=on
-else
-  sketchybar --set external_display drawing=off
-fi
-
 while IFS= read -r sid; do
   [ -z "$sid" ] && continue
 

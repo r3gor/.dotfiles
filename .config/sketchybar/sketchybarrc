@@ -5,6 +5,9 @@ AEROSPACE="/opt/homebrew/bin/aerospace"
 source "$CONFIG_DIR/colors.sh"
 source "$CONFIG_DIR/icons.sh"
 
+EXTERNAL_DISPLAY=1
+INTERNAL_DISPLAY=2
+
 sketchybar --bar \
   position=top \
   height=36 \
@@ -47,6 +50,7 @@ fi
 for sid in $WORKSPACES; do
   sketchybar --add item space.internal.$sid left \
     --set space.internal.$sid \
+      display="$INTERNAL_DISPLAY" \
       drawing=off \
       icon.drawing=off \
       label="$sid" \
@@ -58,18 +62,10 @@ for sid in $WORKSPACES; do
       click_script="$AEROSPACE workspace $sid"
 done
 
-sketchybar --add item external_display left \
-  --set external_display \
-    drawing=off \
-    icon="$ICON_EXTERNAL_DISPLAY" \
-    icon.color="$ACCENT" \
-    label.drawing=off \
-    padding_left=6 \
-    padding_right=2
-
 for sid in $WORKSPACES; do
   sketchybar --add item space.external.$sid left \
     --set space.external.$sid \
+      display="$EXTERNAL_DISPLAY" \
       drawing=off \
       icon.drawing=off \
       label="$sid" \
@@ -93,36 +89,51 @@ sketchybar --add item spaces.controller left \
 
 sketchybar --add item spacer.left left \
   --set spacer.left \
-    width=6 \
+    display=active \
+    width=0 \
     icon.drawing=off \
     label.drawing=off
 
 sketchybar --add item chevron left \
   --set chevron \
-    icon="$ICON_APP" \
-    icon.color="$ACCENT" \
+    display=active \
+    icon="$ICON_SEPARATOR" \
+    icon.font="JetBrainsMono Nerd Font:ExtraBold:18.0" \
+    icon.color="$FG_ACTIVE" \
     label.drawing=off \
-    padding_left=2 \
-    padding_right=2
+    padding_left=8 \
+    padding_right=8
 
 sketchybar --add item front_app left \
   --set front_app \
+    display=active \
     icon.drawing=off \
     label.color="$FG" \
     label.max_chars=36 \
     script="$PLUGIN_DIR/front_app.sh" \
   --subscribe front_app front_app_switched
 
-sketchybar --add bracket spaces '/space\.internal\..*/' external_display '/space\.external\..*/' \
-  --set spaces \
+sketchybar --add bracket spaces.internal '/space\.internal\..*/' \
+  --set spaces.internal \
+    display="$INTERNAL_DISPLAY" \
     background.color="$SECTION_BG" \
     background.corner_radius=9 \
     background.height=28 \
     background.border_width=1 \
     background.border_color="$ITEM_BORDER"
 
-sketchybar --add bracket active_app chevron front_app \
+sketchybar --add bracket spaces.external '/space\.external\..*/' \
+  --set spaces.external \
+    display="$EXTERNAL_DISPLAY" \
+    background.color="$SECTION_BG" \
+    background.corner_radius=9 \
+    background.height=28 \
+    background.border_width=1 \
+    background.border_color="$ITEM_BORDER"
+
+sketchybar --add bracket active_app front_app \
   --set active_app \
+    display=active \
     background.color="$SECTION_BG" \
     background.corner_radius=9 \
     background.height=28 \
