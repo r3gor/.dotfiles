@@ -38,7 +38,7 @@ if [ "$MEMORY_PERCENT" -ge 85 ]; then
 elif [ "$MEMORY_PERCENT" -ge 70 ]; then
   COLOR="$WARN"
 else
-  COLOR="$ACCENT"
+  COLOR="$ACTIVE_SPACE"
 fi
 
 sketchybar --set "$NAME" icon="$ICON_MEMORY" icon.color="$COLOR" label="${MEMORY_PERCENT}%"

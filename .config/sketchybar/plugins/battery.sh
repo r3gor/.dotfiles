@@ -20,13 +20,13 @@ esac
 
 if [ "$CHARGING" != "" ]; then
   ICON="$ICON_BATTERY_CHARGING"
-  COLOR="$ACCENT"
+  COLOR="$ACTIVE_SPACE"
 elif [ "$PERCENTAGE" -lt 20 ]; then
   COLOR="$DANGER"
 elif [ "$PERCENTAGE" -lt 40 ]; then
   COLOR="$WARN"
 else
-  COLOR="$FG"
+  COLOR="$ACTIVE_SPACE"
 fi
 
 sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%"

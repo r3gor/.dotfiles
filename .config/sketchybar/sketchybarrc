@@ -108,7 +108,7 @@ sketchybar --add item front_app left \
   --set front_app \
     display=active \
     icon.drawing=off \
-    label.color="$FG" \
+    label.color="$ACTIVE_SPACE" \
     label.max_chars=36 \
     script="$PLUGIN_DIR/front_app.sh" \
   --subscribe front_app front_app_switched
@@ -144,7 +144,7 @@ sketchybar --add item clock right \
   --set clock \
     update_freq=10 \
     icon="$ICON_CLOCK" \
-    icon.color="$ACCENT" \
+    icon.color="$ACTIVE_SPACE" \
     click_script="open -a Calendar" \
     script="$PLUGIN_DIR/clock.sh"
 

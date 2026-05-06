@@ -56,19 +56,21 @@ while IFS= read -r sid; do
 
   if [ "$sid" = "$focused_workspace" ]; then
     sketchybar --set "space.internal.$sid" \
-      background.drawing=on \
-      background.color="$ITEM_BG_ACTIVE" \
-      label.color="$FG_ACTIVE"
+      background.drawing=off \
+      label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+      label.color="$ACTIVE_SPACE"
     sketchybar --set "space.external.$sid" \
-      background.drawing=on \
-      background.color="$ITEM_BG_ACTIVE" \
-      label.color="$FG_ACTIVE"
+      background.drawing=off \
+      label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+      label.color="$ACTIVE_SPACE"
   else
     sketchybar --set "space.internal.$sid" \
       background.drawing=off \
-      label.color="$FG"
+      label.font="JetBrainsMono Nerd Font:Medium:14.0" \
+      label.color="$FG_SUBTLE"
     sketchybar --set "space.external.$sid" \
       background.drawing=off \
-      label.color="$FG"
+      label.font="JetBrainsMono Nerd Font:Medium:14.0" \
+      label.color="$FG_SUBTLE"
   fi
 done <<<"$all_workspaces"

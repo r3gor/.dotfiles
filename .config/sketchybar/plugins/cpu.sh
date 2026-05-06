@@ -14,7 +14,7 @@ if [ "$CPU" != "--" ] && [ "$CPU" -ge 80 ]; then
 elif [ "$CPU" != "--" ] && [ "$CPU" -ge 60 ]; then
   COLOR="$WARN"
 else
-  COLOR="$ACCENT"
+  COLOR="$ACTIVE_SPACE"
 fi
 
 sketchybar --set "$NAME" icon="$ICON_CPU" icon.color="$COLOR" label="${CPU}%"

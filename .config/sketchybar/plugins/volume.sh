@@ -16,7 +16,7 @@ if [ "$SENDER" = "volume_change" ]; then
   if [ "$VOLUME" = "0" ]; then
     COLOR="$MUTED"
   else
-    COLOR="$FG"
+    COLOR="$ACTIVE_SPACE"
   fi
 
   sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="$VOLUME%"
