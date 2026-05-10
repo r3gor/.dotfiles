@@ -10,13 +10,13 @@ INTERNAL_DISPLAY=2
 
 sketchybar --bar \
   position=top \
-  height=36 \
-  margin=0 \
-  y_offset=0 \
-  corner_radius=10 \
-  blur_radius=20 \
+  height="$BAR_HEIGHT" \
+  margin="$BAR_MARGIN" \
+  y_offset="$BAR_Y_OFFSET" \
+  corner_radius="$BAR_CORNER_RADIUS" \
+  blur_radius="$BAR_BLUR_RADIUS" \
   color="$BAR_TRANSPARENT" \
-  shadow=on \
+  shadow="$BAR_SHADOW" \
   sticky=on \
   display=all
 
@@ -25,7 +25,7 @@ default=(
   padding_left=4
   padding_right=4
   icon.font="JetBrainsMono Nerd Font:Bold:16.0"
-  label.font="JetBrainsMono Nerd Font:Medium:14.0"
+  label.font=".AppleSystemUIFont:Regular:13.0"
   icon.color="$FG"
   label.color="$FG"
   icon.padding_left=6
@@ -41,11 +41,24 @@ default=(
 sketchybar --default "${default[@]}"
 
 sketchybar --add event aerospace_workspace_change
+sketchybar --add event aerospace_mode_change
 
 WORKSPACES="$("$AEROSPACE" list-workspaces --all 2>/dev/null)"
 if [ -z "$WORKSPACES" ]; then
   WORKSPACES="$(seq 1 10)"
 fi
+
+sketchybar --add item aerospace_mode left \
+  --set aerospace_mode \
+    display=active \
+    width=0 \
+    drawing=off \
+    updates=on \
+    icon.drawing=off \
+    label.drawing=off \
+    background.drawing=off \
+    script="$PLUGIN_DIR/aerospace_mode.sh"
+sketchybar --subscribe aerospace_mode aerospace_mode_change
 
 for sid in $WORKSPACES; do
   sketchybar --add item space.internal.$sid left \
@@ -98,17 +111,23 @@ sketchybar --add item chevron left \
   --set chevron \
     display=active \
     icon="$ICON_SEPARATOR" \
-    icon.font="JetBrainsMono Nerd Font:ExtraBold:18.0" \
-    icon.color="$FG_ACTIVE" \
+    icon.font="JetBrainsMono Nerd Font:ExtraBold:20.0" \
+    icon.color="$FG" \
     label.drawing=off \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.padding_left=8 \
+    label.padding_right=8 \
     padding_left=8 \
-    padding_right=8
+    padding_right=8 \
+    background.drawing=off \
+    background.border_width=0
 
 sketchybar --add item front_app left \
   --set front_app \
     display=active \
     icon.drawing=off \
     drawing=on \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
     label.color="$ACTIVE_SPACE" \
     label.max_chars=36 \
     update_freq=1 \
@@ -116,9 +135,32 @@ sketchybar --add item front_app left \
     script="$PLUGIN_DIR/front_app.sh" \
   --subscribe front_app front_app_switched aerospace_workspace_change
 
+sketchybar --add item mode_badge left \
+  --set mode_badge \
+    display=active \
+    drawing=off \
+    icon.drawing=off \
+    label="• RESIZE" \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.color="$WARN" \
+    label.padding_left=2 \
+    label.padding_right=10 \
+    background.drawing=off
+
+sketchybar --add bracket left_cluster '/space\..*/' chevron front_app mode_badge \
+  --set left_cluster \
+    display=active \
+    background.drawing=on \
+    background.color="$SECTION_BG" \
+    background.corner_radius=9 \
+    background.height=28 \
+    background.border_width=1 \
+    background.border_color="$ITEM_BORDER"
+
 sketchybar --add bracket spaces.internal '/space\.internal\..*/' \
   --set spaces.internal \
     display="$INTERNAL_DISPLAY" \
+    background.drawing=off \
     background.color="$SECTION_BG" \
     background.corner_radius=9 \
     background.height=28 \
@@ -128,15 +170,6 @@ sketchybar --add bracket spaces.internal '/space\.internal\..*/' \
 sketchybar --add bracket spaces.external '/space\.external\..*/' \
   --set spaces.external \
     display="$EXTERNAL_DISPLAY" \
-    background.color="$SECTION_BG" \
-    background.corner_radius=9 \
-    background.height=28 \
-    background.border_width=1 \
-    background.border_color="$ITEM_BORDER"
-
-sketchybar --add bracket active_app front_app \
-  --set active_app \
-    display=active \
     background.drawing=off \
     background.color="$SECTION_BG" \
     background.corner_radius=9 \
@@ -148,49 +181,57 @@ sketchybar --add item clock right \
   --set clock \
     update_freq=10 \
     icon="$ICON_CLOCK" \
-    icon.color="$ACTIVE_SPACE" \
+    icon.color="$FG" \
+    label.font=".AppleSystemUIFont:Regular:13.0" \
     click_script="open -a Calendar" \
     script="$PLUGIN_DIR/clock.sh"
 
 sketchybar --add item battery right \
   --set battery \
     update_freq=120 \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
     script="$PLUGIN_DIR/battery.sh" \
   --subscribe battery system_woke power_source_change
 
 sketchybar --add item volume right \
   --set volume \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
     script="$PLUGIN_DIR/volume.sh" \
   --subscribe volume volume_change
 
-sketchybar --add item spacer.perf right \
-  --set spacer.perf \
-    width=6 \
+sketchybar --add item right_separator right \
+  --set right_separator \
     icon.drawing=off \
-    label.drawing=off
+    label="|" \
+    label.color="$FG_SUBTLE" \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.padding_left=7 \
+    label.padding_right=7 \
+    background.drawing=off
 
 sketchybar --add item memory right \
   --set memory \
     update_freq=5 \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
     click_script="open -a 'Activity Monitor'" \
     script="$PLUGIN_DIR/memory.sh"
+
+sketchybar --add item storage right \
+  --set storage \
+    update_freq=60 \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    click_script="open -a 'Disk Utility'" \
+    script="$PLUGIN_DIR/storage.sh"
 
 sketchybar --add item cpu right \
   --set cpu \
     update_freq=5 \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
     click_script="open -a 'Activity Monitor'" \
     script="$PLUGIN_DIR/cpu.sh"
 
-sketchybar --add bracket performance cpu memory \
-  --set performance \
-    background.color="$SECTION_BG" \
-    background.corner_radius=9 \
-    background.height=28 \
-    background.border_width=1 \
-    background.border_color="$ITEM_BORDER"
-
-sketchybar --add bracket system_status volume battery clock \
-  --set system_status \
+sketchybar --add bracket right_status cpu memory storage right_separator volume battery clock \
+  --set right_status \
     background.color="$SECTION_BG" \
     background.corner_radius=9 \
     background.height=28 \

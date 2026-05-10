@@ -12,11 +12,37 @@ contains_workspace() {
   grep -qx "$needle" <<<"$haystack"
 }
 
+display_ids="$(sketchybar --query displays 2>/dev/null)"
+internal_display="$(awk -F: '
+  /"arrangement-id"/ {
+    gsub(/[^0-9]/, "", $2)
+    arrangement_id = $2
+  }
+  /"DirectDisplayID":1/ {
+    print arrangement_id
+    exit
+  }
+' <<<"$display_ids")"
+external_display="$(awk -F: '
+  /"arrangement-id"/ {
+    gsub(/[^0-9]/, "", $2)
+    arrangement_id = $2
+  }
+  /"DirectDisplayID"/ && $0 !~ /"DirectDisplayID":1/ {
+    print arrangement_id
+    exit
+  }
+' <<<"$display_ids")"
+
+internal_display="${internal_display:-1}"
+external_display="${external_display:-$internal_display}"
+
 focused_workspace="${FOCUSED_WORKSPACE:-$("$AEROSPACE" list-workspaces --focused 2>/dev/null)}"
 workspace_map="$("$AEROSPACE" list-workspaces --all --format '%{workspace}|%{monitor-name}' 2>/dev/null)"
 all_workspaces=""
 internal_workspaces=""
 external_workspaces=""
+focused_monitor_name=""
 
 while IFS='|' read -r sid monitor_name; do
   [ -z "$sid" ] && continue
@@ -27,6 +53,10 @@ while IFS='|' read -r sid monitor_name; do
     internal_workspaces="${internal_workspaces}${internal_workspaces:+$'\n'}${sid}"
   else
     external_workspaces="${external_workspaces}${external_workspaces:+$'\n'}${sid}"
+  fi
+
+  if [ "$sid" = "$focused_workspace" ]; then
+    focused_monitor_name="$monitor_name"
   fi
 done <<<"$workspace_map"
 
@@ -43,13 +73,13 @@ while IFS= read -r sid; do
   [ -z "$sid" ] && continue
 
   if contains_workspace "$sid" "$internal_workspaces"; then
-    sketchybar --set "space.internal.$sid" drawing=on
+    sketchybar --set "space.internal.$sid" display="$internal_display" drawing=on
   else
     sketchybar --set "space.internal.$sid" drawing=off
   fi
 
   if contains_workspace "$sid" "$external_workspaces"; then
-    sketchybar --set "space.external.$sid" drawing=on
+    sketchybar --set "space.external.$sid" display="$external_display" drawing=on
   else
     sketchybar --set "space.external.$sid" drawing=off
   fi
@@ -57,20 +87,31 @@ while IFS= read -r sid; do
   if [ "$sid" = "$focused_workspace" ]; then
     sketchybar --set "space.internal.$sid" \
       background.drawing=off \
-      label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+      label.font=".AppleSystemUIFont:Bold:13.0" \
       label.color="$ACTIVE_SPACE"
     sketchybar --set "space.external.$sid" \
       background.drawing=off \
-      label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+      label.font=".AppleSystemUIFont:Bold:13.0" \
       label.color="$ACTIVE_SPACE"
   else
     sketchybar --set "space.internal.$sid" \
       background.drawing=off \
-      label.font="JetBrainsMono Nerd Font:Medium:14.0" \
+      label.font=".AppleSystemUIFont:Regular:13.0" \
       label.color="$FG_SUBTLE"
     sketchybar --set "space.external.$sid" \
       background.drawing=off \
-      label.font="JetBrainsMono Nerd Font:Medium:14.0" \
+      label.font=".AppleSystemUIFont:Regular:13.0" \
       label.color="$FG_SUBTLE"
   fi
 done <<<"$all_workspaces"
+
+if [ "$internal_display" = "$external_display" ]; then
+  sketchybar --set spaces.internal background.drawing=off \
+             --set spaces.external background.drawing=off
+elif [ "$focused_monitor_name" = "$INTERNAL_MONITOR" ]; then
+  sketchybar --set spaces.internal display="$internal_display" background.drawing=off \
+             --set spaces.external display="$external_display" background.drawing=on
+else
+  sketchybar --set spaces.internal display="$internal_display" background.drawing=on \
+             --set spaces.external display="$external_display" background.drawing=off
+fi

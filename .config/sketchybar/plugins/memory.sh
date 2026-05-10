@@ -33,12 +33,14 @@ MEMORY_PERCENT="$(vm_stat | awk -v total_bytes="$TOTAL_BYTES" '
   }
 ')"
 
-if [ "$MEMORY_PERCENT" -ge 85 ]; then
+if [ "$MEMORY_PERCENT" -ge 90 ]; then
   COLOR="$DANGER"
-elif [ "$MEMORY_PERCENT" -ge 70 ]; then
+elif [ "$MEMORY_PERCENT" -ge 80 ]; then
   COLOR="$WARN"
+elif [ "$MEMORY_PERCENT" -ge 65 ]; then
+  COLOR="$STATUS_INFO"
 else
-  COLOR="$ACTIVE_SPACE"
+  COLOR="$FG_SUBTLE"
 fi
 
 sketchybar --set "$NAME" icon="$ICON_MEMORY" icon.color="$COLOR" label="${MEMORY_PERCENT}%"

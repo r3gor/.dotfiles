@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 export ICON_SEPARATOR=
-export ICON_CLOCK=
+export ICON_CLOCK=
 export ICON_VOLUME_HIGH=󰕾
 export ICON_VOLUME_MED=󰖀
 export ICON_VOLUME_LOW=󰕿
@@ -15,4 +15,5 @@ export ICON_BATTERY_CHARGING=
 export ICON_APP=
 export ICON_CPU=
 export ICON_MEMORY=
+export ICON_STORAGE=󰋊
 export ICON_EXTERNAL_DISPLAY=󰍹

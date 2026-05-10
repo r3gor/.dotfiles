@@ -9,12 +9,14 @@ if [ "$CPU" = "" ]; then
   CPU="--"
 fi
 
-if [ "$CPU" != "--" ] && [ "$CPU" -ge 80 ]; then
+if [ "$CPU" != "--" ] && [ "$CPU" -ge 85 ]; then
   COLOR="$DANGER"
-elif [ "$CPU" != "--" ] && [ "$CPU" -ge 60 ]; then
+elif [ "$CPU" != "--" ] && [ "$CPU" -ge 70 ]; then
   COLOR="$WARN"
+elif [ "$CPU" != "--" ] && [ "$CPU" -ge 50 ]; then
+  COLOR="$STATUS_INFO"
 else
-  COLOR="$ACTIVE_SPACE"
+  COLOR="$FG_SUBTLE"
 fi
 
 sketchybar --set "$NAME" icon="$ICON_CPU" icon.color="$COLOR" label="${CPU}%"
