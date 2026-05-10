@@ -1,0 +1,6 @@
+#!/bin/zsh
+set -euo pipefail
+
+cd "$HOME/.dotfiles/raycast/extensions/aerospace-switcher"
+npm install
+npm run build

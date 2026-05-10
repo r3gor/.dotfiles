@@ -1,0 +1,3 @@
+#!/bin/zsh
+
+/usr/bin/open "raycast://extensions/thomas/aerospace-switcher/switch-windows"

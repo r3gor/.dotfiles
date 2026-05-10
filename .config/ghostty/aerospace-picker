@@ -1,0 +1,14 @@
+title = AeroSpace Picker
+font-size = 13
+window-width = 104
+window-height = 22
+window-padding-x = 2
+window-padding-y = 2
+window-decoration = false
+confirm-close-surface = false
+background = #0f1117
+foreground = #c8d3f5
+background-opacity = 0.96
+cursor-style = bar
+
+command = /Users/rogrp/.local/bin/aerospace-fzf-window

@@ -1,0 +1,35 @@
+#!/bin/zsh
+
+AEROSPACE="/opt/homebrew/bin/aerospace"
+PICKER_WORKSPACE="Z"
+STATE_FILE="/tmp/aerospace-picker-state"
+
+picker_id="$(
+  "$AEROSPACE" list-windows --all \
+    --format '%{window-id}|%{app-bundle-id}|%{window-title}' \
+  | awk -F'|' '
+      $2 == "com.mitchellh.ghostty" && $3 ~ /AeroSpace Picker/ {
+        print $1
+        exit
+      }
+    '
+)"
+
+current_workspace="$("$AEROSPACE" list-workspaces --focused 2>/dev/null)"
+previous_window_id="$(
+  "$AEROSPACE" list-windows --focused --format '%{window-id}' 2>/dev/null
+)"
+
+{
+  print -r -- "workspace=$current_workspace"
+  print -r -- "previous_window_id=$previous_window_id"
+} > "$STATE_FILE"
+
+if [[ -n "$picker_id" ]]; then
+  if [[ -n "$current_workspace" ]]; then
+    "$AEROSPACE" move-node-to-workspace --window-id "$picker_id" "$current_workspace" >/dev/null 2>&1
+  fi
+  "$AEROSPACE" focus --window-id "$picker_id"
+else
+  open -na Ghostty --args --config-file=/Users/rogrp/.config/ghostty/aerospace-picker
+fi

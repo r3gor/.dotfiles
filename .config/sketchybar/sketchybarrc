@@ -43,7 +43,7 @@ sketchybar --default "${default[@]}"
 sketchybar --add event aerospace_workspace_change
 sketchybar --add event aerospace_mode_change
 
-WORKSPACES="$("$AEROSPACE" list-workspaces --all 2>/dev/null)"
+WORKSPACES="$("$AEROSPACE" list-workspaces --all 2>/dev/null | grep -vx 'Z')"
 if [ -z "$WORKSPACES" ]; then
   WORKSPACES="$(seq 1 10)"
 fi

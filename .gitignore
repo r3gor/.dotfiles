@@ -1,2 +1,11 @@
 
+node_modules/
 
+# Raycast extension generated files
+raycast/extensions/*/node_modules/
+raycast/extensions/*/raycast-env.d.ts
+raycast/extensions/*/switch-*.js
+raycast/extensions/*/*.js.map
+
+# Local backups
+*.bak

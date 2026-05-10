@@ -1,0 +1,204 @@
+#!/bin/zsh
+
+LOG="/tmp/aerospace-fzf-window.log"
+AEROSPACE="/opt/homebrew/bin/aerospace"
+PICKER_WORKSPACE="Z"
+STATE_FILE="/tmp/aerospace-picker-state"
+SELF="/Users/rogrp/.local/bin/aerospace-fzf-window"
+
+list_windows() {
+  "$AEROSPACE" list-windows --all \
+    --format '%{window-id}	%{workspace}	%{app-name}	%{window-title}' 2>/dev/null \
+  | awk -F'\t' '
+      { printf "win:%s\t%s\t%s\t%s\n", $1, $2, $3, $4 }
+    '
+}
+
+list_chrome_tabs() {
+  if [[ "$(osascript -e 'application "Google Chrome" is running' 2>/dev/null)" != "true" ]]; then
+    return 0
+  fi
+
+  osascript \
+    -e 'tell application "Google Chrome"' \
+    -e 'set out to ""' \
+    -e 'repeat with w in windows' \
+    -e 'set wid to id of w as text' \
+    -e 'repeat with i from 1 to count of tabs of w' \
+    -e 'set t to tab i of w' \
+    -e 'set out to out & "chrome:" & wid & ":" & (i as text) & (ASCII character 9) & "tab" & (ASCII character 9) & "Chrome" & (ASCII character 9) & (title of t as text) & linefeed' \
+    -e 'end repeat' \
+    -e 'end repeat' \
+    -e 'return out' \
+    -e 'end tell' 2>/dev/null
+}
+
+list_items() {
+  list_windows
+  list_chrome_tabs
+}
+
+focus_item() {
+  local item="$1"
+
+  case "$item" in
+    win:*)
+      "$AEROSPACE" focus --window-id "${item#win:}" >> "$LOG" 2>&1
+      ;;
+    chrome:*)
+      local rest chrome_window_id tab_index
+      rest="${item#chrome:}"
+      chrome_window_id="${rest%%:*}"
+      tab_index="${rest#*:}"
+      osascript \
+        -e 'tell application "Google Chrome"' \
+        -e "set targetWindow to first window whose id is $chrome_window_id" \
+        -e "set active tab index of targetWindow to $tab_index" \
+        -e 'set index of targetWindow to 1' \
+        -e 'activate' \
+        -e 'end tell' >> "$LOG" 2>&1
+      ;;
+  esac
+}
+
+close_item() {
+  local item="$1"
+
+  case "$item" in
+    win:*)
+      "$AEROSPACE" close --window-id "${item#win:}" >> "$LOG" 2>&1
+      ;;
+    chrome:*)
+      local rest chrome_window_id tab_index
+      rest="${item#chrome:}"
+      chrome_window_id="${rest%%:*}"
+      tab_index="${rest#*:}"
+      osascript \
+        -e 'tell application "Google Chrome"' \
+        -e "set targetWindow to first window whose id is $chrome_window_id" \
+        -e "close tab $tab_index of targetWindow" \
+        -e 'end tell' >> "$LOG" 2>&1
+      ;;
+  esac
+}
+
+move_item() {
+  local item="$1"
+  local workspace="$2"
+
+  case "$item" in
+    win:*)
+      "$AEROSPACE" move-node-to-workspace --window-id "${item#win:}" "$workspace" >> "$LOG" 2>&1
+      ;;
+  esac
+}
+
+case "$1" in
+  --list)
+    list_items
+    exit 0
+    ;;
+  --focus)
+    [[ -n "$2" ]] && focus_item "$2"
+    exit 0
+    ;;
+  --close)
+    [[ -n "$2" ]] && close_item "$2"
+    exit 0
+    ;;
+  --move)
+    [[ -n "$2" && -n "$3" ]] && move_item "$2" "$3"
+    exit 0
+    ;;
+esac
+
+print -Pn "\e]0;AeroSpace Picker"
+
+picker_window_id() {
+  "$AEROSPACE" list-windows --all \
+    --format '%{window-id}|%{app-bundle-id}|%{window-title}' 2>/dev/null \
+  | awk -F'|' '
+      $2 == "com.mitchellh.ghostty" && $3 ~ /AeroSpace Picker/ {
+        print $1
+        exit
+      }
+    '
+}
+
+state_value() {
+  local key="$1"
+  [[ -f "$STATE_FILE" ]] || return 0
+  awk -F'=' -v key="$key" '$1 == key { print substr($0, length(key) + 2); exit }' "$STATE_FILE"
+}
+
+hide_picker() {
+  local picker_id previous_window_id previous_workspace
+
+  picker_id="$(picker_window_id)"
+  previous_window_id="$(state_value previous_window_id)"
+  previous_workspace="$(state_value workspace)"
+
+  if [[ -n "$previous_window_id" ]]; then
+    "$AEROSPACE" focus --window-id "$previous_window_id" >> "$LOG" 2>&1
+  elif [[ -n "$previous_workspace" ]]; then
+    "$AEROSPACE" workspace "$previous_workspace" >> "$LOG" 2>&1
+  fi
+
+  if [[ -n "$picker_id" ]]; then
+    "$AEROSPACE" move-node-to-workspace --window-id "$picker_id" "$PICKER_WORKSPACE" >> "$LOG" 2>&1
+  fi
+}
+
+while true; do
+  selected="$(
+    list_items \
+    | fzf \
+        --ansi \
+        --delimiter='\t' \
+        --with-nth='2,3,4' \
+        --prompt='Focus > ' \
+        --height=100% \
+        --layout=reverse \
+        --border=rounded \
+        --info=inline-right \
+        --pointer='>' \
+        --marker='*' \
+        --color='bg:#0f1117,bg+:#1b1f2a,fg:#c8d3f5,fg+:#ffffff,hl:#82aaff,hl+:#c099ff,prompt:#86e1fc,pointer:#82aaff,marker:#c3e88d,spinner:#ffc777,info:#7d86a8,border:#3a3f5a,header:#7d86a8' \
+        --header='Enter focus | Ctrl-X close | Ctrl-R refresh | Alt-1..0 move windows | Esc hide' \
+        --bind 'esc:abort' \
+        --bind "ctrl-r:reload($SELF --list)" \
+        --bind "ctrl-x:execute-silent($SELF --close {1})+reload($SELF --list)" \
+        --bind "alt-1:execute-silent($SELF --move {1} 1)+reload($SELF --list)" \
+        --bind "alt-2:execute-silent($SELF --move {1} 2)+reload($SELF --list)" \
+        --bind "alt-3:execute-silent($SELF --move {1} 3)+reload($SELF --list)" \
+        --bind "alt-4:execute-silent($SELF --move {1} 4)+reload($SELF --list)" \
+        --bind "alt-5:execute-silent($SELF --move {1} 5)+reload($SELF --list)" \
+        --bind "alt-6:execute-silent($SELF --move {1} 6)+reload($SELF --list)" \
+        --bind "alt-7:execute-silent($SELF --move {1} 7)+reload($SELF --list)" \
+        --bind "alt-8:execute-silent($SELF --move {1} 8)+reload($SELF --list)" \
+        --bind "alt-9:execute-silent($SELF --move {1} 9)+reload($SELF --list)" \
+        --bind "alt-0:execute-silent($SELF --move {1} 10)+reload($SELF --list)"
+  )"
+
+  if [[ -z "$selected" ]]; then
+    echo "cancelled" >> "$LOG"
+    hide_picker
+    sleep 0.1
+    continue
+  fi
+
+  item_id="${selected%%$'\t'*}"
+  item_id="${item_id//[[:space:]]/}"
+
+  echo "selected: $selected" >> "$LOG"
+  echo "item_id: $item_id" >> "$LOG"
+
+  focus_item "$item_id"
+
+  picker_id="$(picker_window_id)"
+  if [[ -n "$picker_id" ]]; then
+    "$AEROSPACE" move-node-to-workspace --window-id "$picker_id" "$PICKER_WORKSPACE" >> "$LOG" 2>&1
+  fi
+
+  sleep 0.1
+done

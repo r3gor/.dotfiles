@@ -46,6 +46,7 @@ focused_monitor_name=""
 
 while IFS='|' read -r sid monitor_name; do
   [ -z "$sid" ] && continue
+  [ "$sid" = "Z" ] && continue
 
   all_workspaces="${all_workspaces}${all_workspaces:+$'\n'}${sid}"
 

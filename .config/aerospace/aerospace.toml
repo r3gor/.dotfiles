@@ -62,7 +62,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     # '''
     alt-enter = 'exec-and-forget open -na /Applications/Ghostty.app'
     alt-o = 'exec-and-forget open -a Finder'
-
+    alt-tab = 'exec-and-forget /Users/rogrp/.local/bin/aerospace-open-raycast-switcher'
     alt-shift-tab = [
       'move-workspace-to-monitor --wrap-around next',
       'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change'
@@ -162,6 +162,11 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     l = 'resize width +50'
     enter = 'mode main'
     esc = 'mode main'
+
+[[on-window-detected]]
+  if.app-id = 'com.mitchellh.ghostty'
+  if.window-title-regex-substring = 'AeroSpace Picker'
+  run = 'layout floating'
 
 [[on-window-detected]]
   if.app-id = "com.spotify.client"
