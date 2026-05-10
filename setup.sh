@@ -71,6 +71,15 @@ install_zsh_plugins() {
   clone_zsh_plugin https://github.com/Aloxaf/fzf-tab.git "$plugin_dir/fzf-tab"
 }
 
+install_local_bin_scripts() {
+  mkdir -p ~/.local/bin
+
+  backup_and_link "$DOTFILES_DIR/bin/aerospace-open-raycast-switcher" ~/.local/bin/aerospace-open-raycast-switcher
+  backup_and_link "$DOTFILES_DIR/bin/aerospace-open-fzf-window" ~/.local/bin/aerospace-open-fzf-window
+  backup_and_link "$DOTFILES_DIR/bin/aerospace-fzf-window" ~/.local/bin/aerospace-fzf-window
+  backup_and_link "$DOTFILES_DIR/bin/build-raycast-aerospace-switcher" ~/.local/bin/build-raycast-aerospace-switcher
+}
+
 # Definir la ruta base donde están almacenados los dotfiles
 DOTFILES_DIR=~/.dotfiles
 
@@ -89,6 +98,10 @@ backup_and_link $DOTFILES_DIR/.zshrc ~/.zshrc
 backup_and_link "$DOTFILES_DIR/.config/nvim" ~/.config/nvim
 backup_and_link "$DOTFILES_DIR/.config/starship.toml" ~/.config/starship.toml
 backup_and_link "$DOTFILES_DIR/.config/zsh" ~/.config/zsh
+backup_and_link "$DOTFILES_DIR/.config/aerospace" ~/.config/aerospace
+backup_and_link "$DOTFILES_DIR/.config/ghostty" ~/.config/ghostty
+backup_and_link "$DOTFILES_DIR/.config/sketchybar" ~/.config/sketchybar
+install_local_bin_scripts
 install_zsh_plugins
 # backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3
 # backup_and_link "$DOTFILES_DIR/.config/i3blocks" ~/.config/i3blocks
