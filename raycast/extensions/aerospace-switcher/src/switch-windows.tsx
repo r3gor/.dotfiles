@@ -31,7 +31,6 @@ const execFileAsync = promisify(execFile);
 type Preferences = {
   aerospacePath: string;
   includeChromeTabs: boolean;
-  tabsPosition: "top" | "bottom";
   workspaces: string;
   scratchpadWorkspace: string;
 };
@@ -673,10 +672,7 @@ export default function Command() {
     () => windows.filter((item) => item.workspace !== focusedWorkspace),
     [focusedWorkspace, windows],
   );
-  const orderedSections =
-    preferences().tabsPosition === "top"
-      ? (["tabs", "bookmarks", "current", "other"] as const)
-      : (["current", "other", "tabs", "bookmarks"] as const);
+  const orderedSections = ["current", "other", "tabs", "bookmarks"] as const;
   const showWindows = viewMode === "all" || viewMode === "windows";
   const showChromeTabs = viewMode === "all" || viewMode === "tabs";
   const showBookmarks = viewMode === "all" || viewMode === "bookmarks";
@@ -691,6 +687,7 @@ export default function Command() {
 
   return (
     <List
+      filtering={{ keepSectionOrder: true }}
       isLoading={isLoading}
       isShowingDetail={isShowingDetail}
       searchBarPlaceholder={placeholder}

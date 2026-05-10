@@ -31,24 +31,6 @@
           "default": true
         },
         {
-          "name": "tabsPosition",
-          "title": "Chrome Tabs Position",
-          "description": "Where Chrome tabs should appear in the list.",
-          "type": "dropdown",
-          "required": true,
-          "default": "bottom",
-          "data": [
-            {
-              "title": "Top",
-              "value": "top"
-            },
-            {
-              "title": "Bottom",
-              "value": "bottom"
-            }
-          ]
-        },
-        {
           "name": "workspaces",
           "title": "Workspaces",
           "description": "Comma-separated workspaces for move actions.",
