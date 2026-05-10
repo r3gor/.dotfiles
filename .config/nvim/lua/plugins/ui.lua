@@ -232,6 +232,26 @@ return {
   --   enabled = true,
   -- },
   {
+    "SmiteshP/nvim-navic",
+    lazy = true,
+    init = function()
+      vim.g.navic_silence = true
+    end,
+    opts = function()
+      Snacks.util.lsp.on({ method = "textDocument/documentSymbol" }, function(buffer, client)
+        require("nvim-navic").attach(client, buffer)
+      end)
+
+      return {
+        separator = " ",
+        highlight = true,
+        depth_limit = 5,
+        icons = LazyVim.config.icons.kinds,
+        lazy_update_context = true,
+      }
+    end,
+  },
+  {
     "nvim-lualine/lualine.nvim",
     opts = function()
       -- PERF: we don't need this lualine require madness 🤷
@@ -247,7 +267,10 @@ return {
           theme = "auto",
           -- globalstatus = vim.o.laststatus == 3,
           globalstatus = true,
-          disabled_filetypes = { statusline = { "dashboard", "alpha", "ministarter" } },
+          disabled_filetypes = {
+            statusline = { "dashboard", "alpha", "ministarter" },
+            winbar = { "dashboard", "alpha", "ministarter", "lazy", "oil", "neo-tree" },
+          },
           -- component_separators = { left = "|", right = "|" },
           -- section_separators = { left = "", right = "" },
         },
@@ -326,11 +349,23 @@ return {
           },
         },
         extensions = { "neo-tree", "lazy" },
-        -- winbar = {
-        --   lualine_a = {
-        --     { "filename", path = 1 },
-        --   },
-        -- },
+        winbar = {
+          lualine_a = {},
+          lualine_b = {},
+          lualine_c = {
+            {
+              "navic",
+              color_correction = "dynamic",
+              padding = { left = 1, right = 1 },
+              cond = function()
+                return package.loaded["nvim-navic"] and require("nvim-navic").is_available()
+              end,
+            },
+          },
+          lualine_x = {},
+          lualine_y = {},
+          lualine_z = {},
+        },
         -- tabline = {
         --   lualine_c = {},
         --   lualine_x = {

@@ -98,7 +98,7 @@ return {
     config = function()
       require("github-theme").setup({
         options = {
-          transparent = true,
+          transparent = false,
           styles = {
             comments = "italic",
             keywords = "bold",
@@ -168,12 +168,12 @@ return {
       -- colorscheme = "gruvbox",
       -- colorscheme = "base16-black-metal",
       -- colorscheme = "cold",
-      colorscheme = "no-clown-fiesta", -- <<<
+      -- colorscheme = "no-clown-fiesta", -- <<<
       -- colorscheme = "zenwritten",
       -- colorscheme = "solarized-osaka",
       -- colorscheme = "catppuccin-mocha",
       -- colorscheme = "github_dark",
-      -- colorscheme = "github_dark_high_contrast",
+      colorscheme = "github_dark_high_contrast",
       -- colorscheme = "github_dark_default",
     },
   },
