@@ -36,6 +36,7 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
+exec --no-startup-id setxkbmap us
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -250,6 +251,7 @@ smart_borders on
 # exec --no-startup-id stalonetray
 exec_always --no-startup-id picom -b
 exec_always --no-startup-id ibus-daemon -dr
+exec --no-startup-id compton
 
 # polybar
 # exec_always --no-startup-id $HOME/.config/polybar/launch.sh
@@ -259,7 +261,10 @@ exec_always --no-startup-id ibus-daemon -dr
 # exec --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/wallpaperflare.com_wallpaper\ \(8\).jpg
 # exec --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/haider-naleem-veDFLbSP7wA-unsplash.jpg
 # exec --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/black-white-curved-object-5k-yf-3440x1440.jpg
-exec_always --no-startup-id feh --bg-center ~/Pictures/Wallpapers/borneo_wallapaper.jpg
+# exec_always --no-startup-id feh --bg-center ~/Pictures/Wallpapers/borneo_wallapaper.jpg
+# exec_always --no-startup-id feh --bg-center ~/Documents/wallpaper/dragon.jpg
+# exec_always --no-startup-id feh --bg-center ~/Documents/wallpaper/dragon2.jpg
+exec_always --no-startup-id feh --bg-center ~/Documents/wallpaper/kraken.jpg
 
 
 
@@ -311,8 +316,11 @@ mode "volume" {
 }
 
 mode "brightness" {
-    bindsym k exec --no-startup-id brightnessctl set +10%
-    bindsym j exec --no-startup-id brightnessctl set 10%-
+    # bindsym k exec --no-startup-id brightnessctl set +10%
+    # bindsym j exec --no-startup-id brightnessctl set 10%-
+
+    bindsym k exec --no-startup-id xbacklight -inc 10
+    bindsym j exec --no-startup-id xbacklight -dec 10
 
     bindsym --release AnyKey mode "default"
     bindsym $mod+F1 mode "default"
@@ -338,10 +346,11 @@ mode "night light" {
     bindsym Escape mode "default"
 }
 
-set $touchpad_name "ASUF1204:00 2808:0104 Touchpad"
-exec --no-startup-id xinput set-prop "$touchpad_name" "libinput Tapping Enabled" 1
-exec --no-startup-id xinput set-prop "$touchpad_name" "libinput Natural Scrolling Enabled" 1
-
+# set $touchpad_name "ASUF1204:00 2808:0104 Touchpad"
+set $touchpad_name "ELAN1300:00 04F3:3057 Touchpad"
+exec --no-startup-id xinput set-prop $touchpad_name "libinput Tapping Enabled" 1
+exec --no-startup-id xinput set-prop $touchpad_name "libinput Natural Scrolling Enabled" 1
+exec --no-startup-id xinput set-prop $touchpad_name "libinput Accel Speed" 0.1
 # xinput set-prop "ASUF1204:00 2808:0104 Touchpad" "libinput Tapping Enabled" 1
 # xinput set-prop "ASUF1204:00 2808:0104 Touchpad" "libinput Tapping Button Mapping Enabled" 1,2,3
 # xinput set-prop "ASUF1204:00 2808:0104 Touchpad" "libinput Natural Scrolling Enabled" 1

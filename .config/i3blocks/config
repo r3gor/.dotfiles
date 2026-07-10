@@ -24,9 +24,9 @@ LABEL=CPU
 
 [separator]
 
-[brightness]
-command=$SCRIPT_DIR/brightness/bin/brightness -a /sys/class/backlight/intel_backlight/actual_brightness -m /sys/class/backlight/intel_backlight/max_brightness
-interval=persist
+# [brightness]
+# command=$SCRIPT_DIR/brightness/bin/brightness -a /sys/class/backlight/intel_backlight/actual_brightness -m /sys/class/backlight/intel_backlight/max_brightness
+# interval=persist
 
 [volume]
 command=$SCRIPT_DIR/volume/volume

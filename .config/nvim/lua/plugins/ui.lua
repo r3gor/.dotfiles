@@ -191,6 +191,7 @@ return {
       end,
     },
   },
+  { "folke/snacks.nvim", opts = { dashboard = { enabled = false } } },
   {
     "nvimdev/dashboard-nvim",
     event = "VimEnter",
@@ -429,10 +430,12 @@ return {
   {
     "nvim-treesitter/nvim-treesitter-context",
     event = "VeryLazy",
+    enabled = false,
     opts = function()
       local tsc = require("treesitter-context")
 
       LazyVim.toggle.map("<leader>ut", {
+        -- Snacks.toggle.map("<leader>ut", {
         name = "Treesitter Context",
         get = tsc.enabled,
         set = function(state)
