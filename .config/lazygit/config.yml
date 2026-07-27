@@ -5,8 +5,8 @@ os:
 
 gui:
   theme:
-    selectedLineBgColor: 
-      - reverse # Cambia esto a otro valor como "default" o un color específico
+    selectedLineBgColor:
+      - '#1f3858'
 keybinding:
   universal:
     quit: <C-c> 

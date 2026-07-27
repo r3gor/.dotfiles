@@ -1,3 +1,6 @@
+# XDG
+export XDG_CONFIG_HOME="$HOME/.config"
+
 # NVM
 export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
@@ -97,3 +100,7 @@ rogrp_history_keybindings
 zvm_after_lazy_keybindings_commands+=(rogrp_history_keybindings)
 add-zsh-hook precmd rogrp_history_keybindings
 add-zle-hook-widget line-init rogrp_history_keybindings
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
+
+export CLOUDSDK_PYTHON="/opt/homebrew/bin/python3.12"

@@ -15,6 +15,7 @@ return {
       restore_buffers = true,
       win_options = {
         winbar = "%{v:lua.require('oil').get_current_dir()}",
+        signcolumn = "yes:2",
       },
       keymaps = {
         ["g?"] = "actions.show_help",
@@ -71,5 +72,12 @@ return {
         desc = "Open Oil",
       },
     },
+  },
+  {
+    "refractalize/oil-git-status.nvim",
+    dependencies = {
+      "stevearc/oil.nvim",
+    },
+    config = true,
   },
 }

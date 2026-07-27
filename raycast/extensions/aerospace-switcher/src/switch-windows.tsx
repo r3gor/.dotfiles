@@ -150,6 +150,16 @@ type ChromeBookmarksFile = {
   roots?: Record<string, ChromeBookmarkNode>;
 };
 
+const HIDDEN_BOOKMARK_FOLDERS = new Set([
+  "bookmarks bar",
+  "barra de favoritos",
+]);
+const TRASH_BOOKMARK_FOLDERS = new Set(["trash", "papelera"]);
+
+function normalizedBookmarkFolderName(folderName: string) {
+  return folderName.trim().toLowerCase();
+}
+
 function tabIdentity(item: ChromeTabItem) {
   return item.url || `${item.chromeWindowId}:${item.tabIndex}:${item.title}`;
 }
@@ -249,13 +259,33 @@ function collectChromeBookmarks(
     return;
   }
 
+  if (
+    node.type === "folder" &&
+    node.name &&
+    TRASH_BOOKMARK_FOLDERS.has(normalizedBookmarkFolderName(node.name))
+  ) {
+    return;
+  }
+
   if (node.type === "url" && node.url) {
+    const normalizedFolderParts = folderParts.map(normalizedBookmarkFolderName);
+    if (
+      normalizedFolderParts.some((part) => TRASH_BOOKMARK_FOLDERS.has(part))
+    ) {
+      return;
+    }
+
+    const visibleFolderParts = folderParts.filter(
+      (part) =>
+        !HIDDEN_BOOKMARK_FOLDERS.has(normalizedBookmarkFolderName(part)),
+    );
+
     bookmarks.push({
       type: "chrome-bookmark",
       id: `bookmark:${profile}:${bookmarks.length}:${node.url}`,
       app: "Chrome",
       profile,
-      folderPath: folderParts.join(" / "),
+      folderPath: visibleFolderParts.join(" / "),
       title: node.name || node.url,
       url: node.url,
     });

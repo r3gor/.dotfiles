@@ -55,6 +55,8 @@ if os.path.isdir(base):
 
 seen = set()
 count = 0
+HIDDEN_FOLDERS = {"bookmarks bar", "barra de favoritos"}
+TRASH_FOLDERS = {"trash", "papelera"}
 
 def clean(value):
     return (value or "").replace("\t", " ").replace("\n", " ").strip()
@@ -69,6 +71,10 @@ def walk(node, profile, folders):
         return
 
     if node.get("type") == "url" and node.get("url"):
+        normalized_folders = {clean(part).lower() for part in folders}
+        if normalized_folders & TRASH_FOLDERS:
+            return
+
         title = clean(node.get("name") or node["url"])
         url = clean(node["url"])
         key = (title, url)
@@ -78,7 +84,7 @@ def walk(node, profile, folders):
         visible_folders = [
             part
             for part in folders
-            if part and part not in ("Bookmarks Bar", "Barra de favoritos")
+            if part and clean(part).lower() not in HIDDEN_FOLDERS
         ]
         folder = clean(" / ".join(visible_folders))
         print(f"fav:{count}\t★ FAV\t{folder}\t{domain(url)}\t{title}\t{url}")

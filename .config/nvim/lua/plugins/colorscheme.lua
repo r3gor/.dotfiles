@@ -23,7 +23,7 @@ return {
     priority = 1000,
     opts = {
       style = "moon",
-      transparent = true,
+      transparent = false,
       on_colors = function(colors)
         colors.border = "#737aa2"
         colors.bg_visual = "#123456"
@@ -50,7 +50,7 @@ return {
     opts = {
       color_overrides = {
         mocha = {
-          base = "#101010",
+          base = "#141414",
           mantle = "#000000",
           crust = "#000000",
         },
@@ -62,7 +62,7 @@ return {
     opts = {
       contrast = "hard",
       dim_inactive = false,
-      transparent_mode = true,
+      transparent_mode = false,
       overrides = {
         -- SignColumn = {bg = "#ff9900"},
         -- WinSeparator = { fg = "#3e4a5b", bg = "#282c34" },
@@ -166,14 +166,15 @@ return {
       -- colorscheme = "tokyonight-night",
       -- colorscheme = "tokyonight",
       -- colorscheme = "gruvbox",
+      -- colorscheme = "gruvbox",
       -- colorscheme = "base16-black-metal",
       -- colorscheme = "cold",
       -- colorscheme = "no-clown-fiesta", -- <<<
       -- colorscheme = "zenwritten",
       -- colorscheme = "solarized-osaka",
-      -- colorscheme = "catppuccin-mocha",
+      colorscheme = "catppuccin-mocha",
       -- colorscheme = "github_dark",
-      colorscheme = "github_dark_high_contrast",
+      -- colorscheme = "github_dark_high_contrast",
       -- colorscheme = "github_dark_default",
     },
   },

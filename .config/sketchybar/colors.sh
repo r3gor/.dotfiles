@@ -27,6 +27,7 @@ if [ "$SKETCHYBAR_THEME" = "native" ]; then
   export STATUS_INFO=0xff007aff
   export WARN=0xffbf6a02
   export DANGER=0xffd70015
+
 elif [ "$SKETCHYBAR_THEME" = "light" ]; then
   export BAR_COLOR=0xddf5f5f7
   export BAR_TRANSPARENT=0x00000000
@@ -52,13 +53,14 @@ elif [ "$SKETCHYBAR_THEME" = "light" ]; then
   export STATUS_INFO=0xff007aff
   export WARN=0xffbf6a02
   export DANGER=0xffd70015
+
 elif [ "$SKETCHYBAR_THEME" = "dark" ]; then
   export BAR_COLOR=0x991b1d2b
   export BAR_TRANSPARENT=0x00000000
-  export BAR_HEIGHT=36
+  export BAR_HEIGHT=30
   export BAR_MARGIN=0
-  export BAR_Y_OFFSET=0
-  export BAR_CORNER_RADIUS=10
+  export BAR_Y_OFFSET=6
+  export BAR_CORNER_RADIUS=8
   export BAR_BLUR_RADIUS=20
   export BAR_SHADOW=on
 

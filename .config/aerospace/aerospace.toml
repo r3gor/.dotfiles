@@ -47,7 +47,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
   outer.right =  16
   outer.bottom = 12
   outer.top = [
-    { monitor."Built-in Retina Display" = 12 },
+    { monitor."Built-in Retina Display" = 14 },
     { monitor."27R83U" = 48 },
     48,
   ]
