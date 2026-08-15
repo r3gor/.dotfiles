@@ -9,13 +9,11 @@ options=(
 	#  disable_borders_when_fullscreen=on
 	#  inset=10
 
-  width=6.0
-  radius=6.0
+  width=3.0
   style=round
-  active_color=0xff82aaff
+  hidpi=on
+  active_color="glow(0xffd6d6dc)"
   inactive_color=0x443a3f5a
-  active_only=off
-  inset=2
 )
 
 borders "${options[@]}"

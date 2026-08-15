@@ -80,6 +80,13 @@ install_local_bin_scripts() {
   backup_and_link "$DOTFILES_DIR/bin/build-raycast-aerospace-switcher" ~/.local/bin/build-raycast-aerospace-switcher
 }
 
+install_agent_skills() {
+  mkdir -p ~/.claude/skills ~/.codex/skills
+
+  backup_and_link "$DOTFILES_DIR/.config/agent-skills/review-english" ~/.claude/skills/review-english
+  backup_and_link "$DOTFILES_DIR/.config/agent-skills/review-english" ~/.codex/skills/review-english
+}
+
 # Definir la ruta base donde están almacenados los dotfiles
 DOTFILES_DIR=~/.dotfiles
 
@@ -103,6 +110,7 @@ backup_and_link "$DOTFILES_DIR/.config/ghostty" ~/.config/ghostty
 backup_and_link "$DOTFILES_DIR/.config/sketchybar" ~/.config/sketchybar
 install_local_bin_scripts
 install_zsh_plugins
+install_agent_skills
 # backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3
 # backup_and_link "$DOTFILES_DIR/.config/i3blocks" ~/.config/i3blocks
 # backup_and_link "$DOTFILES_DIR/.config/kitty" ~/.config/kitty

@@ -160,6 +160,17 @@ return {
     end,
   },
   {
+    "54L1M/Oshen.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("oshen").setup({
+        transparent = false, -- set false for opaque background
+      })
+      vim.cmd.colorscheme("oshen-night") -- or "oshen-day" for light
+    end,
+  },
+  {
     "LazyVim/LazyVim",
     opts = {
       -- colorscheme = "nightfox",
@@ -172,7 +183,7 @@ return {
       -- colorscheme = "no-clown-fiesta", -- <<<
       -- colorscheme = "zenwritten",
       -- colorscheme = "solarized-osaka",
-      colorscheme = "catppuccin-mocha",
+      -- colorscheme = "catppuccin-mocha",
       -- colorscheme = "github_dark",
       -- colorscheme = "github_dark_high_contrast",
       -- colorscheme = "github_dark_default",

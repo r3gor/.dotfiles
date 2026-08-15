@@ -56,27 +56,28 @@ elif [ "$SKETCHYBAR_THEME" = "light" ]; then
 
 elif [ "$SKETCHYBAR_THEME" = "dark" ]; then
   export BAR_COLOR=0x991b1d2b
-  export BAR_TRANSPARENT=0x00000000
+  export BAR_TRANSPARENT=0xF0000000
+  # export BAR_TRANSPARENT=0x00000000
   export BAR_HEIGHT=30
   export BAR_MARGIN=0
-  export BAR_Y_OFFSET=6
-  export BAR_CORNER_RADIUS=8
-  export BAR_BLUR_RADIUS=20
-  export BAR_SHADOW=on
+  export BAR_Y_OFFSET=0
+  export BAR_CORNER_RADIUS=0
+  export BAR_BLUR_RADIUS=0
+  export BAR_SHADOW=off
 
   export SECTION_BG=0xF0000000
-  export ITEM_BG=0x33444a73
-  export ITEM_BG_ACTIVE=0xff82aaff
-  export ITEM_BORDER=0x223a3f5a
+  export ITEM_BG=0x335a5248
+  export ITEM_BG_ACTIVE=0xffffcc33
+  export ITEM_BORDER=0x225a5248
 
-  export FG=0xffc8d3f5
+  export FG=0xffffffff
   export FG_ACTIVE=0xff1b1d2b
   export FG_SUBTLE=0xff7d86a8
-  export MUTED=0xff3a3f5a
-  export ACCENT=0xff82aaff
-  export ACTIVE_SPACE=0xff86e1fc
+  export MUTED=0xff5a5248
+  export ACCENT=0xffffcc33
+  export ACTIVE_SPACE=0xffffcc33
   export OK=0xffc3e88d
-  export STATUS_INFO=0xff82aaff
+  export STATUS_INFO=0xffffffff
   export WARN=0xffffc777
   export DANGER=0xffff757f
 else

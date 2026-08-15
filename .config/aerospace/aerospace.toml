@@ -42,13 +42,22 @@ exec-on-workspace-change = ['/bin/bash', '-c',
   A = ['secondary', 'main']
 
 [gaps]
-  inner = { horizontal = 12, vertical = 12 }
-  outer.left = 16
-  outer.right =  16
-  outer.bottom = 12
-  outer.top = [
-    { monitor."Built-in Retina Display" = 14 },
-    { monitor."27R83U" = 48 },
+  # inner = { horizontal = 12, vertical = 12 }
+  # outer.left = 16
+  # outer.right =  16
+  # outer.top = 12
+  # outer.bottom = [
+  #     { monitor."Built-in Retina Display" = 40 },
+  #     { monitor."27R83U" = 48 },
+  #     48,
+  # ]
+  inner = { horizontal = 16, vertical = 16 }
+  outer.left = 8
+  outer.right =  8
+  outer.top = 8
+  outer.bottom = [
+    { monitor."Built-in Retina Display" = 38 },
+    { monitor."27R83U" = 36 },
     48,
   ]
 
@@ -62,6 +71,8 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     # '''
     alt-enter = 'exec-and-forget open -na /Applications/Ghostty.app'
     alt-o = 'exec-and-forget open -a Finder'
+    alt-c = 'exec-and-forget open -a Clock'
+    alt-m = 'exec-and-forget open -a Obsidian'
     alt-tab = 'exec-and-forget /Users/rogrp/.local/bin/aerospace-open-raycast-switcher'
     alt-shift-tab = [
       'move-workspace-to-monitor --wrap-around next',
@@ -102,9 +113,9 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     # cmd-shift-t = 'layout tiling'
     alt-shift-space = [
       'layout floating tiling',
-      'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeOnlyIfFloating()\""'
+      'exec-and-forget /opt/homebrew/bin/hs -c "resizeOnlyIfFloating()"'
     ]
-    cmd-shift-d = 'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"debugFocusedWindow()\""'
+    cmd-shift-d = 'exec-and-forget /opt/homebrew/bin/hs -c "debugFocusedWindow()"'
 
 
 
@@ -144,22 +155,18 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 
     alt-r = 'mode resize'
 
-    alt-shift-h = 'move left'
-    alt-shift-l = 'move right'
-    alt-shift-k = 'move up'
-    alt-shift-j = 'move down'
-
-    cmd-shift-h = 'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"smartMoveLeft()\""'
-    cmd-shift-l = 'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"smartMoveRight()\""'
-    cmd-shift-k = 'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"smartMoveUp()\""'
-    cmd-shift-j = 'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"smartMoveDown()\""'
+    alt-shift-h = 'exec-and-forget /opt/homebrew/bin/hs -c "smartMoveLeft()"'
+    alt-shift-l = 'exec-and-forget /opt/homebrew/bin/hs -c "smartMoveRight()"'
+    alt-shift-k = 'exec-and-forget /opt/homebrew/bin/hs -c "smartMoveUp()"'
+    alt-shift-j = 'exec-and-forget /opt/homebrew/bin/hs -c "smartMoveDown()"'
+    alt-shift-period = 'exec-and-forget /opt/homebrew/bin/hs -c "centerFocusedWindowInPlace()"'
 
 [mode.resize.binding]
     alt-r = 'mode main'
-    h = 'resize width -50'
-    j = 'resize height +50'
-    k = 'resize height -50'
-    l = 'resize width +50'
+    h = 'exec-and-forget /opt/homebrew/bin/hs -c "smartResizeWidthDec()"'
+    j = 'exec-and-forget /opt/homebrew/bin/hs -c "smartResizeHeightInc()"'
+    k = 'exec-and-forget /opt/homebrew/bin/hs -c "smartResizeHeightDec()"'
+    l = 'exec-and-forget /opt/homebrew/bin/hs -c "smartResizeWidthInc()"'
     enter = 'mode main'
     esc = 'mode main'
 
@@ -180,65 +187,73 @@ exec-on-workspace-change = ['/bin/bash', '-c',
   if.app-id = "com.apple.finder"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1000, 700)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 1000, 700)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.Preview"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1100, 760)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 1100, 760)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.iCal"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1100, 760)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 1100, 760)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.systempreferences"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1000, 720)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 1000, 720)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.ActivityMonitor"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1000, 720)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 1000, 720)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.DiskUtility"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1000, 720)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 1000, 720)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.calculator"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(420, 560)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 420, 560)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.AppStore"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(1100, 760)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 1100, 760)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.Dictionary"
   run = [
     "layout floating",
-    'exec-and-forget osascript -e "tell application \"Hammerspoon\" to execute lua code \"resizeFocusedWindow(900, 650)\""'
+    'exec-and-forget /opt/homebrew/bin/hs -c "resizeWindowById($AEROSPACE_WINDOW_ID, 900, 650)"'
   ]
 
 [[on-window-detected]]
   if.app-id = "com.apple.archiveutility"
+  run = "layout floating"
+
+[[on-window-detected]]
+  if.app-id = "md.obsidian"
+  run = "layout floating"
+
+[[on-window-detected]]
+  if.app-id = "com.apple.clock"
   run = "layout floating"
