@@ -74,10 +74,8 @@ install_zsh_plugins() {
 install_local_bin_scripts() {
   mkdir -p ~/.local/bin
 
-  backup_and_link "$DOTFILES_DIR/bin/aerospace-open-raycast-switcher" ~/.local/bin/aerospace-open-raycast-switcher
   backup_and_link "$DOTFILES_DIR/bin/aerospace-open-fzf-window" ~/.local/bin/aerospace-open-fzf-window
   backup_and_link "$DOTFILES_DIR/bin/aerospace-fzf-window" ~/.local/bin/aerospace-fzf-window
-  backup_and_link "$DOTFILES_DIR/bin/build-raycast-aerospace-switcher" ~/.local/bin/build-raycast-aerospace-switcher
 }
 
 install_agent_skills() {
