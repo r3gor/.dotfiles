@@ -8,6 +8,15 @@ source "$CONFIG_DIR/icons.sh"
 EXTERNAL_DISPLAY=1
 INTERNAL_DISPLAY=2
 
+FRONT_APP_DRAWING=off
+[ "$SHOW_FRONT_APP" = "1" ] && FRONT_APP_DRAWING=on
+
+WINDOW_COUNT_DRAWING=off
+[ "$SHOW_WINDOW_COUNT" = "1" ] && WINDOW_COUNT_DRAWING=on
+
+LEFT_INFO_DRAWING=off
+{ [ "$SHOW_FRONT_APP" = "1" ] || [ "$SHOW_WINDOW_COUNT" = "1" ]; } && LEFT_INFO_DRAWING=on
+
 sketchybar --bar \
   position=bottom \
   height="$BAR_HEIGHT" \
@@ -18,6 +27,7 @@ sketchybar --bar \
   color="$BAR_TRANSPARENT" \
   shadow="$BAR_SHADOW" \
   sticky=on \
+  topmost=window \
   display=all
 
 default=(
@@ -42,6 +52,7 @@ sketchybar --default "${default[@]}"
 
 sketchybar --add event aerospace_workspace_change
 sketchybar --add event aerospace_mode_change
+sketchybar --add event aerospace_fullscreen_change
 
 WORKSPACES="$("$AEROSPACE" list-workspaces --all 2>/dev/null | grep -vx 'Z')"
 if [ -z "$WORKSPACES" ]; then
@@ -59,6 +70,18 @@ sketchybar --add item aerospace_mode left \
     background.drawing=off \
     script="$PLUGIN_DIR/aerospace_mode.sh"
 sketchybar --subscribe aerospace_mode aerospace_mode_change
+
+sketchybar --add item aerospace_fullscreen left \
+  --set aerospace_fullscreen \
+    display=active \
+    width=0 \
+    drawing=off \
+    updates=on \
+    icon.drawing=off \
+    label.drawing=off \
+    background.drawing=off \
+    script="$PLUGIN_DIR/aerospace_fullscreen.sh"
+sketchybar --subscribe aerospace_fullscreen aerospace_fullscreen_change aerospace_workspace_change front_app_switched
 
 for sid in $WORKSPACES; do
   sketchybar --add item space.internal.$sid left \
@@ -104,21 +127,21 @@ sketchybar --add item spacer.left left \
   --set spacer.left \
     display=active \
     width=0 \
+    drawing="$LEFT_INFO_DRAWING" \
     icon.drawing=off \
     label.drawing=off
 
 sketchybar --add item chevron left \
   --set chevron \
     display=active \
-    icon="$ICON_SEPARATOR" \
-    icon.font="JetBrainsMono Nerd Font:ExtraBold:20.0" \
-    icon.color="$FG" \
-    label.drawing=off \
-    label.font=".AppleSystemUIFont:Bold:13.0" \
-    label.padding_left=8 \
-    label.padding_right=8 \
-    padding_left=8 \
-    padding_right=8 \
+    drawing="$LEFT_INFO_DRAWING" \
+    icon.drawing=off \
+    label="›" \
+    label.color=0xffffffff \
+    label.font=".AppleSystemUIFont:Bold:22.0" \
+    label.y_offset=3 \
+    label.padding_left=7 \
+    label.padding_right=7 \
     background.drawing=off \
     background.border_width=0
 
@@ -126,14 +149,27 @@ sketchybar --add item front_app left \
   --set front_app \
     display=active \
     icon.drawing=off \
-    drawing=on \
+    drawing="$FRONT_APP_DRAWING" \
     label.font=".AppleSystemUIFont:Bold:13.0" \
     label.color="$ACTIVE_SPACE" \
     label.max_chars=36 \
     update_freq=1 \
-    updates=on \
+    updates="$([ "$SHOW_FRONT_APP" = "1" ] && echo on || echo off)" \
     script="$PLUGIN_DIR/front_app.sh" \
   --subscribe front_app front_app_switched aerospace_workspace_change
+
+sketchybar --add item window_count left \
+  --set window_count \
+    display=active \
+    drawing="$WINDOW_COUNT_DRAWING" \
+    icon="$ICON_APP" \
+    icon.color="$FG" \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.color="$ACTIVE_SPACE" \
+    update_freq=2 \
+    updates="$WINDOW_COUNT_DRAWING" \
+    script="$PLUGIN_DIR/window_count.sh" \
+  --subscribe window_count front_app_switched aerospace_workspace_change
 
 sketchybar --add item mode_badge left \
   --set mode_badge \
@@ -147,116 +183,20 @@ sketchybar --add item mode_badge left \
     label.padding_right=10 \
     background.drawing=off
 
-sketchybar --add bracket left_cluster '/space\..*/' chevron front_app mode_badge \
+sketchybar --add item fullscreen_badge left \
+  --set fullscreen_badge \
+    display=active \
+    drawing=off \
+    icon.drawing=off \
+    label="• FULL" \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.color="$WARN" \
+    label.padding_left=2 \
+    label.padding_right=10 \
+    background.drawing=off
+
+sketchybar --add bracket left_cluster '/space\..*/' chevron front_app window_count mode_badge fullscreen_badge \
   --set left_cluster \
-    display=active \
-    background.drawing=on \
-    background.color="$SECTION_BG" \
-    background.corner_radius=$BAR_CORNER_RADIUS \
-    background.height=$BAR_HEIGHT \
-    background.border_width=1 \
-    background.border_color="$ITEM_BORDER"
-
-sketchybar --add item claude_gap left \
-  --set claude_gap \
-    display=active \
-    drawing=off \
-    width=10 \
-    icon.drawing=off \
-    label.drawing=off \
-    background.drawing=off
-
-sketchybar --add item claude_icon left \
-  --set claude_icon \
-    display=active \
-    drawing=off \
-    padding_left=4 \
-    padding_right=2 \
-    icon.drawing=off \
-    label.drawing=off \
-    background.drawing=on \
-    background.color=0x00000000 \
-    background.border_width=0 \
-    background.image="app.com.anthropic.claudefordesktop" \
-    background.image.drawing=on \
-    background.image.scale=0.50 \
-    background.image.padding_left=3 \
-    background.image.padding_right=1 \
-    click_script="$PLUGIN_DIR/claude_status_clear.sh"
-
-sketchybar --add item claude_alert left \
-  --set claude_alert \
-    display=active \
-    drawing=off \
-    icon.drawing=off \
-    label.drawing=on \
-    label.font=".AppleSystemUIFont:Bold:13.0" \
-    label.width=24 \
-    label.align=left \
-    label.padding_left=3 \
-    label.padding_right=5 \
-    background.drawing=off \
-    update_freq=1 \
-    updates=off \
-    script="$PLUGIN_DIR/claude_status_tick.sh" \
-    click_script="$PLUGIN_DIR/claude_status_clear.sh"
-
-sketchybar --add bracket claude_card claude_icon claude_alert \
-  --set claude_card \
-    display=active \
-    background.drawing=on \
-    background.color="$SECTION_BG" \
-    background.corner_radius=$BAR_CORNER_RADIUS \
-    background.height=$BAR_HEIGHT \
-    background.border_width=1 \
-    background.border_color="$ITEM_BORDER"
-
-sketchybar --add item codex_gap left \
-  --set codex_gap \
-    display=active \
-    drawing=off \
-    width=10 \
-    icon.drawing=off \
-    label.drawing=off \
-    background.drawing=off
-
-sketchybar --add item codex_icon left \
-  --set codex_icon \
-    display=active \
-    drawing=off \
-    padding_left=4 \
-    padding_right=2 \
-    icon.drawing=off \
-    label.drawing=off \
-    background.drawing=on \
-    background.color=0x00000000 \
-    background.border_width=0 \
-    background.image="app.com.openai.codex" \
-    background.image.drawing=on \
-    background.image.scale=0.50 \
-    background.image.padding_left=3 \
-    background.image.padding_right=1 \
-    click_script="$PLUGIN_DIR/codex_status_clear.sh"
-
-sketchybar --add item codex_alert left \
-  --set codex_alert \
-    display=active \
-    drawing=off \
-    icon.drawing=off \
-    label.drawing=on \
-    label.font=".AppleSystemUIFont:Bold:13.0" \
-    label.width=24 \
-    label.align=left \
-    label.padding_left=3 \
-    label.padding_right=5 \
-    background.drawing=off \
-    update_freq=1 \
-    updates=off \
-    script="$PLUGIN_DIR/codex_status_tick.sh" \
-    click_script="$PLUGIN_DIR/codex_status_clear.sh"
-
-sketchybar --add bracket codex_card codex_icon codex_alert \
-  --set codex_card \
     display=active \
     background.drawing=on \
     background.color="$SECTION_BG" \
@@ -344,6 +284,25 @@ sketchybar --add item cpu right \
     label.font=".AppleSystemUIFont:Bold:13.0" \
     click_script="open -a 'Activity Monitor'" \
     script="$PLUGIN_DIR/cpu.sh"
+
+# Aviso de Secure Input: aparece solo cuando macOS bloquea los atajos globales.
+sketchybar --add item secure_input right \
+  --set secure_input \
+    drawing=off \
+    updates=on \
+    update_freq=2 \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    script="/bin/bash $PLUGIN_DIR/secure_input.sh" \
+  --subscribe secure_input front_app_switched system_woke
+
+# sketchybar --add item network right \
+#   --set network \
+#     update_freq=2 \
+#     label.font="JetBrainsMono Nerd Font:Bold:12.0" \
+#     label.width=110 \
+#     label.align=left \
+#     click_script="open -a 'Activity Monitor'" \
+#     script="$PLUGIN_DIR/network.sh"
 
 sketchybar --add bracket right_status cpu memory storage right_separator volume battery \
   --set right_status \

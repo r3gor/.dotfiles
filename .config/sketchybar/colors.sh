@@ -2,6 +2,14 @@
 
 export SKETCHYBAR_THEME="dark"
 
+# Focused app name is already shown in the native menubar, off by default.
+# Set SHOW_FRONT_APP=1 (env, or here) to show it in sketchybar too.
+export SHOW_FRONT_APP="${SHOW_FRONT_APP:-0}"
+
+# Window count widget for the focused workspace (replacement being trialed
+# for the front app name). Set to 0 to hide.
+export SHOW_WINDOW_COUNT="${SHOW_WINDOW_COUNT:-1}"
+
 if [ "$SKETCHYBAR_THEME" = "native" ]; then
   export BAR_COLOR=0x88f5f5f7
   export BAR_TRANSPARENT=0x66e8e8ed

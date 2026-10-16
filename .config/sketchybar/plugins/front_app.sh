@@ -2,6 +2,10 @@
 
 source "$CONFIG_DIR/colors.sh"
 
+if [ "$SHOW_FRONT_APP" != "1" ]; then
+  exit 0
+fi
+
 AEROSPACE="/opt/homebrew/bin/aerospace"
 
 APP="$("$AEROSPACE" list-windows --focused --format '%{app-name}' 2>/dev/null)"

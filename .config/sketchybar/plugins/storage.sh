@@ -3,7 +3,8 @@
 source "$CONFIG_DIR/colors.sh"
 source "$CONFIG_DIR/icons.sh"
 
-STORAGE_PERCENT="$(df -H / 2>/dev/null | awk 'NR == 2 {gsub(/%/, "", $5); print $5}')"
+# APFS volumes share free space: measure container usage, not root-volume usage.
+STORAGE_PERCENT="$(df -k / 2>/dev/null | awk 'NR == 2 && $2 > 0 {printf "%.0f", 100 * ($2 - $4) / $2}')"
 
 if [ "$STORAGE_PERCENT" = "" ]; then
   sketchybar --set "$NAME" icon="$ICON_STORAGE" icon.color="$MUTED" label="--%"

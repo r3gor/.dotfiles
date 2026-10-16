@@ -39,6 +39,7 @@ external_display="${external_display:-$internal_display}"
 
 focused_workspace="${FOCUSED_WORKSPACE:-$("$AEROSPACE" list-workspaces --focused 2>/dev/null)}"
 workspace_map="$("$AEROSPACE" list-workspaces --all --format '%{workspace}|%{monitor-name}' 2>/dev/null)"
+workspaces_with_windows="$("$AEROSPACE" list-windows --all --format '%{workspace}' 2>/dev/null | sort -u)"
 all_workspaces=""
 internal_workspaces=""
 external_workspaces=""
@@ -85,21 +86,28 @@ while IFS= read -r sid; do
     sketchybar --set "space.external.$sid" drawing=off
   fi
 
+  label="$sid"
+  contains_workspace "$sid" "$workspaces_with_windows" && label="•${sid}"
+
   if [ "$sid" = "$focused_workspace" ]; then
     sketchybar --set "space.internal.$sid" \
+      label="$label" \
       background.drawing=off \
       label.font=".AppleSystemUIFont:Bold:13.0" \
       label.color="$ACTIVE_SPACE"
     sketchybar --set "space.external.$sid" \
+      label="$label" \
       background.drawing=off \
       label.font=".AppleSystemUIFont:Bold:13.0" \
       label.color="$ACTIVE_SPACE"
   else
     sketchybar --set "space.internal.$sid" \
+      label="$label" \
       background.drawing=off \
       label.font=".AppleSystemUIFont:Regular:13.0" \
       label.color="$FG_SUBTLE"
     sketchybar --set "space.external.$sid" \
+      label="$label" \
       background.drawing=off \
       label.font=".AppleSystemUIFont:Regular:13.0" \
       label.color="$FG_SUBTLE"

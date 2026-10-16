@@ -17,3 +17,4 @@ export ICON_CPU=
 export ICON_MEMORY=
 export ICON_STORAGE=󰋊
 export ICON_EXTERNAL_DISPLAY=󰍹
+export ICON_NETWORK=󰛳
