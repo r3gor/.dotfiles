@@ -24,7 +24,9 @@ focus_window() { "$YABAI" -m window --focus "$1" 2>/dev/null; }
 move_window() { "$YABAI" -m window "$1" --space "$2" 2>/dev/null; }
 # id<TAB>space<TAB>app<TAB>título (y bundle por app, para Chrome/Ghostty)
 yabai_windows() {
-  "$YABAI" -m query --windows ${1:+--space "$1"} 2>/dev/null \
+  local args=(-m query --windows)
+  [[ -n "$1" ]] && args+=(--space "$1")
+  "$YABAI" "${args[@]}" 2>/dev/null \
   | "$JQ" -r '.[] | select(.subrole == "AXStandardWindow") | [.id, .space, .app, .title] | @tsv'
 }
 TITLE="AeroSpace Mini"
