@@ -113,7 +113,7 @@ list_windows() {
     def row: "win:\(.id)\t" + (icon as $i | $i[0] | paint($i[1])) + "  " + name + "\t" + (if .title == "" then .app else .title end) + "\t";
     [ .[] | select(.subrole == "AXStandardWindow" and .space != $hid and (.title | contains($t) | not)) ] as $w
     | ($w | map(select((.id | tostring) == $cur))) as $head
-    | (if ($head | length) > 0 then ($head[0] | row) else "\t(no active window)\t\t" end),
+    | ($head[] | row),
       ( $w | map(select((.id | tostring) != $cur)) | sort_by([(.space != $ws), .space])
         | .[] | row )'
 }
@@ -378,6 +378,12 @@ case "$1" in
     esac
     exit 0 ;;
   --pick)  pick_item "$2" "$3"; exit 0 ;;
+  # Al cargar: saltar filas informativas y, si arriba está la ventana actual,
+  # dejar el cursor en la segunda (alt-tab + enter cambia de ventana), pero la
+  # actual sigue siendo seleccionable.
+  --start-pos)
+    [[ -z "$2" || ( "$2" == "win:$(state_value previous_window_id)" && "$3" -gt 1 ) ]] && print down
+    exit 0 ;;
   --hide)  hide_to_previous; exit 0 ;;
   --close) close_item "$2" "$3"; exit 0 ;;
   --fav)   toggle_fav "$2" "$3" "$4"; exit 0 ;;
@@ -394,7 +400,6 @@ while true; do
     --listen="$PORT" \
     --delimiter=$'\t' \
     --with-nth='2,3' \
-    --header-lines=1 \
     --exact \
     --layout=reverse \
     --height=100% \
@@ -404,7 +409,7 @@ while true; do
     --no-scrollbar \
     --prompt="$(prompt_for "$(current_mode)")" \
     --ansi \
-    --bind 'load:transform:[[ -z {1} ]] && echo down' \
+    --bind "load:transform:$SELF --start-pos {1} \$FZF_MATCH_COUNT" \
     --bind 'result:transform:[[ -z {1} ]] && echo down' \
     --bind 'down,ctrl-n,ctrl-j:down+transform:[[ -z {1} ]] && echo down' \
     --bind 'up,ctrl-p,ctrl-k:up+transform:[[ -z {1} ]] && { [[ $FZF_POS == 1 ]] && echo down || echo up; }' \
