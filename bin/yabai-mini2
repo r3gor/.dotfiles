@@ -107,17 +107,15 @@ list_windows() {
     }[.app] // ["", "125;134;168"];
     def pad($n): (. + (" " * $n))[:$n];
     def bold: esc + "[1;38;2;245;246;250m" + . + esc + "[0m";
-    def row: "win:\(.id)\t" + (icon as $i | $i[0] | paint($i[1])) + "  " + (.app | pad(14) | bold) + "\t" + (if .title == "" then .app else .title end) + "\t";
+    # En "all" el Space va delante del nombre: "2:Chrome".
+    def name: if $mode == "all" then ("  \(.space):" | .[-3:]) as $p | ($p | paint("125;134;168")) + (.app | pad(14) | bold)
+               else .app | pad(14) | bold end;
+    def row: "win:\(.id)\t" + (icon as $i | $i[0] | paint($i[1])) + "  " + name + "\t" + (if .title == "" then .app else .title end) + "\t";
     [ .[] | select(.subrole == "AXStandardWindow" and .space != $hid and (.title | contains($t) | not)) ] as $w
     | ($w | map(select((.id | tostring) == $cur))) as $head
     | (if ($head | length) > 0 then ($head[0] | row) else "\t(no active window)\t\t" end),
       ( $w | map(select((.id | tostring) != $cur)) | sort_by([(.space != $ws), .space])
-        | if $mode == "all" then
-            group_by(.space) | sort_by([(.[0].space != $ws), .[0].space]) | .[]
-            | (.[0].space == $ws) as $c
-            | ("\t" + ("   space \(.[0].space)" | paint(if $c then "204;163;41" else "98;106;135" end)) + "\t\t"),
-              (.[] | row)
-          else .[] | row end )'
+        | .[] | row )'
 }
 
 # ---------- Chrome ----------
