@@ -64,18 +64,22 @@ fzf_post() {
   /usr/bin/curl -s -m 1 -XPOST "localhost:$PORT" -d "$1" >/dev/null 2>&1
 }
 
-# Pestañas de modo: la activa en dorado invertido.
+# Pestañas de modo (ancho fijo, la activa en dorado invertido) + atajos: van en el pie.
+KEYS=$'⏎ ir   ⇥ modo   ^x cerrar   ^f favorito   esc salir'
 tabs_line() {
-  local cur="$(current_mode)" m out=""
+  local cur="$(current_mode)" m t out=""
   for m in $MODES; do
-    if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;14;17;23;48;2;255;204;51m '"$m"$' \e[0m '
-    else out+=$'\e[38;2;170;178;204m '"$m"$' \e[0m '; fi
+    t="${(r:6:)${(l:$(( (6 + ${#m}) / 2 )):)m}}"   # centrado en 6 columnas
+    if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;14;17;23;48;2;255;204;51m'"$t"$'\e[0m '
+    else out+=$'\e[38;2;170;178;204m'"$t"$'\e[0m '; fi
   done
   print -r -- "$out"
 }
 
+footer_text() { print -r -- "$(tabs_line)"$'\n'"$KEYS"; }
+
 refresh_action() {
-  print -r -- "reload($SELF --list)+change-prompt($(prompt_for "$(current_mode)"))+change-header($(tabs_line))+clear-query+first+clear-screen"
+  print -r -- "reload($SELF --list)+change-prompt($(prompt_for "$(current_mode)"))+change-footer($(footer_text))+clear-query+first+clear-screen"
 }
 
 # ---------- ventanas ----------
@@ -407,9 +411,7 @@ while true; do
     --bind 'result:transform:[[ -z {1} ]] && echo down' \
     --bind 'down,ctrl-n,ctrl-j:down+transform:[[ -z {1} ]] && echo down' \
     --bind 'up,ctrl-p,ctrl-k:up+transform:[[ -z {1} ]] && { [[ $FZF_POS == 1 ]] && echo down || echo up; }' \
-    --header="$(tabs_line)" \
-    --header-first \
-    --footer=$'⏎ ir   ⇥ modo   ^x cerrar   ^f favorito   esc salir' \
+    --footer="$(footer_text)" \
     --pointer='▌' \
     --color='bg:-1,bg+:#3a332a,fg:#e6e9f4,footer:#a0a8c4,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e2e2e8,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a0a8c4,spinner:#ffcc33' \
     --bind "focus:execute-silent($SELF --preview-item {1} >/dev/null 2>&1 &)" \
