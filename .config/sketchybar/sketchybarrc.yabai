@@ -97,10 +97,9 @@ sketchybar --add item chevron left \
     display=active \
     drawing="$LEFT_INFO_DRAWING" \
     icon.drawing=off \
-    label="›" \
-    label.color=0xffffffff \
-    label.font=".AppleSystemUIFont:Bold:22.0" \
-    label.y_offset=3 \
+    label="|" \
+    label.color="$MUTED" \
+    label.font=".AppleSystemUIFont:Light:14.0" \
     label.padding_left=7 \
     label.padding_right=7 \
     background.drawing=off \
@@ -148,12 +147,18 @@ sketchybar --add item fullscreen_badge left \
     drawing=off \
     updates=on \
     icon.drawing=off \
-    label="• FULL" \
-    label.font=".AppleSystemUIFont:Bold:13.0" \
-    label.color="$WARN" \
-    label.padding_left=2 \
-    label.padding_right=10 \
-    background.drawing=off \
+    label="FULL" \
+    label.font=".AppleSystemUIFont:Heavy:10.0" \
+    label.color="$FG_ACTIVE" \
+    label.padding_left=7 \
+    label.padding_right=7 \
+    padding_left=2 \
+    padding_right=6 \
+    background.color="$ACTIVE_SPACE" \
+    background.height=17 \
+    background.corner_radius=9 \
+    background.border_width=0 \
+    background.drawing=on \
     script="$PLUGIN_DIR/yabai_fullscreen.sh" \
   --subscribe fullscreen_badge front_app_switched yabai_space_change yabai_window_change yabai_window_resized
 
@@ -164,15 +169,25 @@ sketchybar --add item new_mode.f left \
     updates=on \
     icon.drawing=off \
     label="F" \
-    label.padding_left=8 \
-    label.padding_right=2 \
-    background.drawing=off \
+    label.font=".AppleSystemUIFont:Heavy:10.0" \
+    label.color="$FG_SUBTLE" \
+    label.padding_left=7 \
+    label.padding_right=7 \
+    padding_left=2 \
+    padding_right=10 \
+    background.color=0x00000000 \
+    background.border_color="$FG_SUBTLE" \
+    background.border_width=1 \
+    background.height=17 \
+    background.corner_radius=9 \
+    background.drawing=on \
     script="$PLUGIN_DIR/yabai_new_mode.sh" \
   --subscribe new_mode.f yabai_mode_change
 
 sketchybar --add item new_mode.t left \
   --set new_mode.t \
     display=active \
+    drawing=off \
     icon.drawing=off \
     label="T" \
     label.padding_left=2 \
@@ -197,7 +212,7 @@ sketchybar --add item clock center \
     label.color=0xffffffff \
     label.font=".AppleSystemUIFont:Bold:13.0" \
     click_script="open -a Calendar" \
-    script="$PLUGIN_DIR/clock.sh" \
+    script="$PLUGIN_DIR/yabai_clock.sh" \
     background.drawing=on \
     background.color="$SECTION_BG" \
     background.corner_radius=$BAR_CORNER_RADIUS \
@@ -215,7 +230,8 @@ sketchybar --add item battery right \
 sketchybar --add item volume right \
   --set volume \
     label.font=".AppleSystemUIFont:Bold:13.0" \
-    script="$PLUGIN_DIR/volume.sh" \
+    drawing=off \
+    script="$PLUGIN_DIR/yabai_volume.sh" \
   --subscribe volume volume_change
 
 sketchybar --add item right_separator right \
@@ -230,24 +246,24 @@ sketchybar --add item right_separator right \
 
 sketchybar --add item memory right \
   --set memory \
-    update_freq=5 \
+    drawing=off \
     label.font=".AppleSystemUIFont:Bold:13.0" \
-    click_script="open -a 'Activity Monitor'" \
-    script="$PLUGIN_DIR/memory.sh"
+    click_script="open -a 'Activity Monitor'"
 
 sketchybar --add item storage right \
   --set storage \
-    update_freq=60 \
+    drawing=off \
     label.font=".AppleSystemUIFont:Bold:13.0" \
-    click_script="open -a 'Disk Utility'" \
-    script="$PLUGIN_DIR/storage.sh"
+    click_script="open -a 'Disk Utility'"
 
 sketchybar --add item cpu right \
   --set cpu \
     update_freq=5 \
+    drawing=off \
+    updates=on \
     label.font=".AppleSystemUIFont:Bold:13.0" \
     click_script="open -a 'Activity Monitor'" \
-    script="$PLUGIN_DIR/cpu.sh"
+    script="$PLUGIN_DIR/yabai_stats.sh"
 
 # Aviso de Secure Input: aparece solo cuando macOS bloquea los atajos globales.
 sketchybar --add item secure_input right \
