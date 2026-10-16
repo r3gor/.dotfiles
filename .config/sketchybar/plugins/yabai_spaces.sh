@@ -17,7 +17,11 @@ spaces="$(/usr/bin/jq -nr --argjson sp "$("$YABAI" -m query --spaces 2>/dev/null
 
 args=()
 shown=" "
+# El último Space es donde se esconde el picker (yabai-mini): no se muestra.
+hidden="$(printf '%s\n' "$spaces" | awk '$1 > m { m = $1 } END { print m }')"
+
 while read -r sid display focused nwin; do
+  [ "$sid" = "$hidden" ] && continue
   shown="$shown$sid "
   # Activo: subrayado dorado. Con ventanas: número blanco. Vacío: número tenue.
   if [ "$nwin" -gt 0 ]; then color="$FG"; else color="$FG_SUBTLE"; fi
@@ -27,7 +31,7 @@ while read -r sid display focused nwin; do
     underline=off; font=".AppleSystemUIFont:Regular:13.0"
   fi
   args+=(--set "space.$sid" drawing=on display="$display" label="$sid" label.color="$color" \
-    label.font="$font" label.width=14 padding_left=5 padding_right=5 \
+    label.font="$font" label.width=14 padding_left=7 padding_right=7 \
     background.drawing=off \
     label.background.color="$ACTIVE_SPACE" label.background.height=2 label.background.corner_radius=1 \
     label.background.y_offset=-10 \
