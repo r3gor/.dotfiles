@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CPU, disco y RAM: solo se muestran si piden atención (>= 70 %).
+# CPU siempre visible (gris si va bien). Disco y RAM solo si piden atención (>= 70 %).
 # Ámbar desde 70 %, rojo desde 90 %. Un solo script para los tres, así el
 # separador "|" se oculta cuando no queda ninguno visible.
 
@@ -16,14 +16,15 @@ ram="$(vm_stat | awk -v total="$(sysctl -n hw.memsize)" '
 
 args=()
 any=off
-stat() { # item valor icono
+stat() { # item valor icono [always]
   local item="$1" v="${2:-0}" icon="$3" color
-  if [ "$v" -ge 90 ]; then color="$DANGER"; elif [ "$v" -ge 70 ]; then color="$WARN"; else
+  if [ "$v" -ge 90 ]; then color="$DANGER"; elif [ "$v" -ge 70 ]; then color="$WARN"
+  elif [ "$4" = always ]; then color="$FG_SUBTLE"; else
     args+=(--set "$item" drawing=off); return; fi
   any=on
   args+=(--set "$item" drawing=on icon="$icon" icon.color="$color" label="${v}%" label.color="$color")
 }
-stat cpu "$cpu" "$ICON_CPU"
+stat cpu "$cpu" "$ICON_CPU" always
 stat storage "$disk" "$ICON_STORAGE"
 stat memory "$ram" "$ICON_MEMORY"
 
