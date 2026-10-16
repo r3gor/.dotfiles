@@ -169,7 +169,7 @@ sketchybar --add item new_mode.f left \
     updates=on \
     icon.drawing=off \
     label="F" \
-    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.font="JetBrainsMono Nerd Font:Regular:16.0" \
     label.color="$FG" \
     label.padding_left=4 \
     label.padding_right=6 \
