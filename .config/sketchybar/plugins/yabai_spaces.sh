@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Spaces nativos vía yabai: muestra cada Space en su monitor, resalta el
-# enfocado y pinta en blanco los que tienen ventanas y como · los vacíos. Una sola llamada a sketchybar.
+# enfocado y pinta en blanco los que tienen ventanas ; subraya el activo. Una sola llamada a sketchybar.
 
 source "$CONFIG_DIR/colors.sh"
 
@@ -19,16 +19,18 @@ args=()
 shown=" "
 while read -r sid display focused nwin; do
   shown="$shown$sid "
-  # Activo: número dorado en negrita. Con ventanas: número blanco. Vacío: "·" tenue.
-  label="$sid"
+  # Activo: subrayado dorado. Con ventanas: número blanco. Vacío: número tenue.
+  if [ "$nwin" -gt 0 ]; then color="$FG"; else color="$FG_SUBTLE"; fi
   if [ "$focused" = "true" ]; then
-    font=".AppleSystemUIFont:Bold:13.0"; color="$ACTIVE_SPACE"
-  elif [ "$nwin" -gt 0 ]; then
-    font=".AppleSystemUIFont:Regular:13.0"; color="$FG"
+    color="$FG"; underline=on
   else
-    font=".AppleSystemUIFont:Bold:13.0"; color="$FG_SUBTLE"; label="·"
+    underline=off
   fi
-  args+=(--set "space.$sid" drawing=on display="$display" label="$label" label.font="$font" label.color="$color" background.drawing=off)
+  args+=(--set "space.$sid" drawing=on display="$display" label="$sid" label.color="$color" \
+    label.font=".AppleSystemUIFont:Regular:13.0" label.width=24 \
+    background.color="$ACTIVE_SPACE" background.height=2 background.corner_radius=1 \
+    background.y_offset=-10 background.border_width=0 \
+    background.drawing="$underline")  # al final: asignar color reactiva el fondo
 done <<<"$spaces"
 
 for sid in $(seq 1 "$MAX_SPACES"); do
