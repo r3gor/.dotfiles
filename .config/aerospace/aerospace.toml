@@ -73,17 +73,26 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-o = 'exec-and-forget open -a Finder'
     alt-c = 'exec-and-forget open -a Clock'
     alt-m = 'exec-and-forget open -a Obsidian'
-    alt-tab = 'exec-and-forget /Users/rogrp/.local/bin/aerospace-open-raycast-switcher'
+    # Picker minimal (Tab/Shift-Tab cambia de modo dentro del picker)
+    alt-tab = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-open-mini all'         # ventanas de todos los workspaces
+    alt-period = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-open-mini ws'       # ventanas del workspace actual
+    alt-g = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-open-mini tabs'          # pestañas de Chrome
+    alt-shift-g = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-open-mini favs'    # favoritos propios
+    # Antes: alt-p = 'exec-and-forget /Users/rogrp/.local/bin/aerospace-open-fzf-window'  (picker grande)
+    # Antes (Raycast): alt-tab = 'exec-and-forget /Users/rogrp/.local/bin/aerospace-open-raycast-switcher'
     alt-shift-tab = [
       'move-workspace-to-monitor --wrap-around next',
       'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change'
     ]
 
     # i3 wraps focus by default
-    alt-h = 'focus --boundaries-action wrap-around-the-workspace left'
-    alt-l = 'focus --boundaries-action wrap-around-the-workspace right'
-    alt-k = 'focus --boundaries-action wrap-around-the-workspace up'
-    alt-j = 'focus --boundaries-action wrap-around-the-workspace down'
+    # Navegación por capas: en una flotante, hjkl recorre flotantes; en mosaico, solo mosaico.
+    # alt-space salta a la otra capa. (Antes: focus --boundaries-action wrap-around-the-workspace <dir>)
+    alt-h = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-nav left'
+    alt-l = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-nav right'
+    alt-k = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-nav up'
+    alt-j = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-nav down'
+    alt-space = 'exec-and-forget /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-nav toggle'
     alt-ctrl-h = 'focus-monitor left'
     alt-ctrl-l = 'focus-monitor right'
     alt-ctrl-k = 'focus-monitor up'
@@ -94,7 +103,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-b = 'split horizontal'
     alt-v = 'split vertical'
 
-    alt-f = 'fullscreen'
+    alt-f = ['fullscreen', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_fullscreen_change']
 
     alt-s = 'layout v_accordion' # 'layout stacking' in i3
     alt-w = 'layout h_accordion' # 'layout tabbed' in i3
@@ -113,7 +122,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     # cmd-shift-t = 'layout tiling'
     alt-shift-space = [
       'layout floating tiling',
-      'exec-and-forget /opt/homebrew/bin/hs -c "resizeOnlyIfFloating()"'
+      'exec-and-forget /opt/homebrew/bin/hs -c "centerCascadeIfFloating()"'
     ]
     cmd-shift-d = 'exec-and-forget /opt/homebrew/bin/hs -c "debugFocusedWindow()"'
 
@@ -151,7 +160,8 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-shift-0 = 'move-node-to-workspace 10'
     alt-shift-a = 'move-node-to-workspace A'
 
-    alt-shift-c = 'reload-config'
+    # Recarga AeroSpace y Hammerspoon juntos
+    alt-shift-c = ['reload-config', 'exec-and-forget /opt/homebrew/bin/hs -c "hs.reload()"']
 
     alt-r = 'mode resize'
 
@@ -159,7 +169,8 @@ exec-on-workspace-change = ['/bin/bash', '-c',
     alt-shift-l = 'exec-and-forget /opt/homebrew/bin/hs -c "smartMoveRight()"'
     alt-shift-k = 'exec-and-forget /opt/homebrew/bin/hs -c "smartMoveUp()"'
     alt-shift-j = 'exec-and-forget /opt/homebrew/bin/hs -c "smartMoveDown()"'
-    alt-shift-period = 'exec-and-forget /opt/homebrew/bin/hs -c "centerFocusedWindowInPlace()"'
+    # Centrar + redimensionar (60% x 65%) en cascada si ya hay otra ventana ahí, solo flotantes
+    alt-shift-period = 'exec-and-forget /opt/homebrew/bin/hs -c "centerCascadeIfFloating()"'
 
 [mode.resize.binding]
     alt-r = 'mode main'
@@ -176,12 +187,20 @@ exec-on-workspace-change = ['/bin/bash', '-c',
   run = 'layout floating'
 
 [[on-window-detected]]
+  if.app-id = 'com.mitchellh.ghostty'
+  if.window-title-regex-substring = 'AeroSpace Mini'
+  run = [
+    'layout floating',
+    'exec-and-forget /opt/homebrew/bin/hs -c "centerWindowById($AEROSPACE_WINDOW_ID, 600, 240)"'
+  ]
+
+[[on-window-detected]]
   if.app-id = "com.spotify.client"
-  run = "move-node-to-workspace 3"
+  run = ["layout floating", "move-node-to-workspace 3"]
 
 [[on-window-detected]]
   if.app-id = "com.google.Chrome"
-  run = "move-node-to-workspace 2"
+  run = ["layout floating", "move-node-to-workspace 2"]
 
 [[on-window-detected]]
   if.app-id = "com.apple.finder"
@@ -257,3 +276,13 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 [[on-window-detected]]
   if.app-id = "com.apple.clock"
   run = "layout floating"
+
+# --- Prueba: todo flotante por defecto (2026-09-28) ---
+# Debe ir AL FINAL: AeroSpace aplica solo la primera regla que coincide.
+# Para volver a tiling por defecto, borra este bloque (o usa alt-shift-space por ventana).
+[[on-window-detected]]
+  if = 'true'
+  run = [
+    "layout floating",
+    'exec-and-forget /opt/homebrew/bin/hs -c "fitWindowById($AEROSPACE_WINDOW_ID)"'
+  ]
