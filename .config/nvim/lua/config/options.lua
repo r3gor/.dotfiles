@@ -33,5 +33,5 @@ vim.opt.listchars = {
 vim.o.showtabline = 1
 vim.g.markdown_folding = 1
 vim.o.laststatus = 2
-vim.o.scrolloff = 3
+vim.o.scrolloff = 8
 vim.g.lazyvim_prettier_needs_config = false

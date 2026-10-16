@@ -94,7 +94,7 @@ return {
     priority = 1200,
     opts = {
       hide = {
-        cursorline = true,
+        cursorline = "smart",
       },
       window = {
         padding = 0,
@@ -106,7 +106,7 @@ return {
           vertical = "bottom",
           horizontal = "right",
         },
-        width = "fill",
+        width = "fit",
       },
       highlight = {
         groups = {
@@ -116,57 +116,23 @@ return {
             gui = "bold",
           },
           InclineNormalNC = {
-            guifg = "#5c6370", -- Color de texto inactivo
+            guifg = "#9099ac", -- Color de texto inactivo
             guibg = "#282c34", -- Color de fondo inactivo
           },
         },
       },
       render = function(props)
-        local devicons = require("nvim-web-devicons")
-        local helpers = require("incline.helpers")
+        local icons = { error = " ", warn = " ", info = " ", hint = "󰛨 " }
+        local label = { " " }
 
-        local full_path = vim.api.nvim_buf_get_name(props.buf)
-        local relative_path = vim.fn.fnamemodify(full_path, ":.")
-        local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
-        if filename == "" then
-          filename = "[No Name]"
-        end
-
-        if vim.bo[props.buf].modified then
-          relative_path = "[+] " .. relative_path
-        end
-        local ft_icon, ft_color = devicons.get_icon_color(filename)
-        local modified = vim.bo[props.buf].modified
-
-        local function get_diagnostic_label()
-          local icons = { error = " ", warn = " ", info = " ", hint = "󰛨 " }
-          local label = {}
-
-          for severity, icon in pairs(icons) do
-            local n = #vim.diagnostic.get(props.buf, { severity = vim.diagnostic.severity[string.upper(severity)] })
-            if n > 0 then
-              table.insert(label, { icon .. "" .. n .. " ", group = "DiagnosticSign" .. severity })
-            end
+        for severity, icon in pairs(icons) do
+          local n = #vim.diagnostic.get(props.buf, { severity = vim.diagnostic.severity[string.upper(severity)] })
+          if n > 0 then
+            table.insert(label, { icon .. "" .. n .. " ", group = "DiagnosticSign" .. severity })
           end
-          if #label > 0 then
-            -- table.insert(label, 1, { ' ┊ ' })
-            table.insert(label, 1, { " | " })
-          end
-          return label
         end
 
-        -- Insertar espacios para empujar los diagnósticos al final
-        local padding = string.rep(" ", vim.api.nvim_win_get_width(0) - #relative_path - 20) -- Ajusta el número según el ancho disponible
-
-        return {
-          ft_icon and { " ", ft_icon, " ", guibg = ft_color, guifg = helpers.contrast_color(ft_color) } or "",
-          -- ft_icon and { " ", ft_icon, " " } or "",
-          " ",
-          { relative_path, gui = modified and "italic" or "" },
-          " ",
-          -- { padding }, -- Añadir padding para empujar los diagnósticos al final
-          unpack(get_diagnostic_label()), -- Diagnósticos al final
-        }
+        return label
       end,
     },
   },
@@ -364,7 +330,27 @@ return {
           },
           lualine_x = {},
           lualine_y = {},
-          lualine_z = {},
+          lualine_z = {
+            {
+              "filename",
+              path = 1,
+              symbols = { modified = " [+]", readonly = " ", unnamed = "[No Name]" },
+            },
+          },
+        },
+        inactive_winbar = {
+          lualine_a = {},
+          lualine_b = {},
+          lualine_c = {},
+          lualine_x = {},
+          lualine_y = {},
+          lualine_z = {
+            {
+              "filename",
+              path = 1,
+              symbols = { modified = " [+]", readonly = " ", unnamed = "[No Name]" },
+            },
+          },
         },
         -- tabline = {
         --   lualine_c = {},
@@ -399,7 +385,13 @@ return {
   },
   {
     "uga-rosa/ccc.nvim",
-    config = true,
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {
+      highlighter = {
+        auto_enable = true,
+        lsp = true,
+      },
+    },
   },
   {
     "folke/edgy.nvim",

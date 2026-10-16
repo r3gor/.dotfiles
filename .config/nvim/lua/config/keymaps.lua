@@ -16,14 +16,28 @@ keymap.set("n", "+", "<C-a>")
 keymap.set("n", "-", "<C-x>")
 
 -- Copy buffer path
+-- Inside a Diffview buffer `%:p` resolves to the virtual `diffview://...`
+-- URI, not the real file on disk, so resolve through diffview's FileEntry
+-- when we're in one of its buffers.
+local function diffview_cur_file()
+  local ok, lib = pcall(require, "diffview.lib")
+  if not ok then
+    return nil
+  end
+  local view = lib.get_current_view()
+  local file = view and view:infer_cur_file()
+  return file and file.absolute_path or nil
+end
+
 keymap.set("n", "<leader>cpf", function()
-  local file_path = vim.fn.expand("%:p")
+  local file_path = diffview_cur_file() or vim.fn.expand("%:p")
   vim.api.nvim_command(string.format(":silent :let @+='%s'", file_path))
   vim.api.nvim_command(string.format("echo 'Copied: %s'", file_path))
 end, opts)
 
 keymap.set("n", "<leader>cpr", function()
-  local file_path = vim.fn.expand("%:~:.")
+  local absolute = diffview_cur_file()
+  local file_path = absolute and vim.fn.fnamemodify(absolute, ":.") or vim.fn.expand("%:~:.")
   vim.api.nvim_command(string.format(":silent :let @+='%s'", file_path))
   vim.api.nvim_command(string.format("echo 'Copied: %s'", file_path))
 end, opts)
