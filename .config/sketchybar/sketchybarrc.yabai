@@ -170,9 +170,9 @@ sketchybar --add item new_mode.f left \
     icon.drawing=off \
     label="F" \
     label.font=".AppleSystemUIFont:Bold:13.0" \
-    label.color="$ACTIVE_SPACE" \
-    label.padding_left=6 \
-    label.padding_right=10 \
+    label.color="$FG" \
+    label.padding_left=4 \
+    label.padding_right=6 \
     background.drawing=off \
     script="$PLUGIN_DIR/yabai_new_mode.sh" \
   --subscribe new_mode.f yabai_mode_change
@@ -186,6 +186,9 @@ sketchybar --add item new_mode.t left \
     label.padding_left=2 \
     label.padding_right=10 \
     background.drawing=off
+
+# El modo va entre el separador y los puntos de ventanas.
+sketchybar --move new_mode.f after chevron
 
 sketchybar --add bracket left_cluster '/space\..*/' chevron front_app window_count mode_badge fullscreen_badge new_mode.f new_mode.t \
   --set left_cluster \
