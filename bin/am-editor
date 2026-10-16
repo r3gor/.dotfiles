@@ -1,0 +1,11 @@
+#!/bin/zsh
+# Editor de Agent Manager ("o" / F3): abre nvim en el directorio de la sesión.
+# Dentro de tmux abre una ventana nueva en el mismo tmux; fuera, una ventana de Ghostty.
+
+dir="${1:-$PWD}"
+
+if [[ -n "$TMUX" ]]; then
+  exec /opt/homebrew/bin/tmux new-window -c "$dir" -n "${dir:t}" /opt/homebrew/bin/nvim .
+fi
+
+exec open -na Ghostty --args --working-directory="$dir" -e /opt/homebrew/bin/nvim .
