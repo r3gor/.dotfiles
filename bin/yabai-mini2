@@ -415,6 +415,7 @@ while true; do
     --footer-border=none \
     --footer="$(footer_text)" \
     --pointer='▌' \
+    --gutter=' ' \
     --color='bg:-1,bg+:#3a332a,fg:#ebebeb,footer:#a3a3a3,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e6e6e6,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a3a3a3,spinner:#ffcc33' \
     --bind "focus:execute-silent($SELF --preview-item {1} >/dev/null 2>&1 &)" \
     --bind "enter:execute-silent($SELF --pick {1} {4})+clear-query" \
