@@ -63,7 +63,7 @@ elif [ "$SKETCHYBAR_THEME" = "light" ]; then
   export DANGER=0xffd70015
 
 elif [ "$SKETCHYBAR_THEME" = "dark" ]; then
-  export BAR_COLOR=0x991b1d2b
+  export BAR_COLOR=0x991a1a1a
   export BAR_TRANSPARENT=0xF0000000
   # export BAR_TRANSPARENT=0x00000000
   export BAR_HEIGHT=30
@@ -79,9 +79,9 @@ elif [ "$SKETCHYBAR_THEME" = "dark" ]; then
   export ITEM_BORDER=0x225a5248
 
   export FG=0xffffffff
-  export FG_ACTIVE=0xff1b1d2b
-  export FG_SUBTLE=0xff7d86a8
-  export MUTED=0xff5a5248
+  export FG_ACTIVE=0xff141414
+  export FG_SUBTLE=0xff8a8a8a
+  export MUTED=0xff5c5c5c
   export ACCENT=0xffffcc33
   export ACTIVE_SPACE=0xffffcc33
   export OK=0xffc3e88d

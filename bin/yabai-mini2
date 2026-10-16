@@ -69,8 +69,8 @@ tabs_line() {
   local cur="$(current_mode)" m t out=""
   for m in $MODES; do
     t="${(r:6:)${(l:$(( (6 + ${#m}) / 2 )):)m}}"   # centrado en 6 columnas
-    if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;14;17;23;48;2;255;204;51m'"$t"$'\e[0m '
-    else out+=$'\e[38;2;170;178;204m'"$t"$'\e[0m '; fi
+    if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;20;20;20;48;2;255;204;51m'"$t"$'\e[0m '
+    else out+=$'\e[38;2;168;168;168m'"$t"$'\e[0m '; fi
   done
   print -r -- "$out"
 }
@@ -97,18 +97,18 @@ list_windows() {
     def paint($rgb): esc + "[" + (if ($rgb | startswith("1;")) then $rgb else "38;2;" + $rgb end) + "m" + . + esc + "[0m";
     def icon: {
       "Google Chrome": ["", "79;142;247"], "Safari": ["", "79;142;247"],
-      "Ghostty": ["", "200;211;245"], "Terminal": ["", "200;211;245"],
+      "Ghostty": ["", "220;220;220"], "Terminal": ["", "220;220;220"],
       "Claude": ["✻", "217;119;87"], "Spotify": ["", "30;215;96"],
       "Finder": ["", "92;170;255"], "Obsidian": ["", "139;108;239"],
       "Code": ["", "64;150;230"], "Visual Studio Code": ["", "64;150;230"],
       "Slack": ["", "224;30;90"], "Notion": ["", "230;230;230"],
       "Mail": ["", "92;170;255"], "Calendar": ["", "255;117;127"],
       "FortiClient": ["", "220;70;60"], "Docker Desktop": ["", "29;99;237"], "ChatGPT": ["✦", "230;230;230"], "WhatsApp": ["", "37;211;102"]
-    }[.app] // ["", "125;134;168"];
+    }[.app] // ["", "138;138;138"];
     def pad($n): (. + (" " * $n))[:$n];
-    def bold: esc + "[1;38;2;245;246;250m" + . + esc + "[0m";
+    def bold: esc + "[1;38;2;245;245;245m" + . + esc + "[0m";
     # En "all" el Space va delante del nombre: "2:Chrome".
-    def name: if $mode == "all" then ("  \(.space):" | .[-3:]) as $p | ($p | paint("125;134;168")) + (.app | pad(14) | bold)
+    def name: if $mode == "all" then ("  \(.space):" | .[-3:]) as $p | ($p | paint("138;138;138")) + (.app | pad(14) | bold)
                else .app | pad(14) | bold end;
     def row: "win:\(.id)\t" + (icon as $i | $i[0] | paint($i[1])) + "  " + name + "\t" + (if .title == "" then .app else .title end) + "\t";
     [ .[] | select(.subrole == "AXStandardWindow" and .space != $hid and (.title | contains($t) | not)) ] as $w
@@ -415,7 +415,7 @@ while true; do
     --footer-border=none \
     --footer="$(footer_text)" \
     --pointer='▌' \
-    --color='bg:-1,bg+:#3a332a,fg:#e6e9f4,footer:#a0a8c4,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e2e2e8,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a0a8c4,spinner:#ffcc33' \
+    --color='bg:-1,bg+:#3a332a,fg:#ebebeb,footer:#a3a3a3,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e6e6e6,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a3a3a3,spinner:#ffcc33' \
     --bind "focus:execute-silent($SELF --preview-item {1} >/dev/null 2>&1 &)" \
     --bind "enter:execute-silent($SELF --pick {1} {4})+clear-query" \
     --bind "esc:execute-silent($SELF --hide)+clear-query" \
