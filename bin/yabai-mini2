@@ -407,6 +407,8 @@ while true; do
     --ansi \
     --bind 'load:transform:[[ -z {1} ]] && echo down' \
     --bind 'result:transform:[[ -z {1} ]] && echo down' \
+    --bind 'down,ctrl-n,ctrl-j:down+transform:[[ -z {1} ]] && echo down' \
+    --bind 'up,ctrl-p,ctrl-k:up+transform:[[ -z {1} ]] && { [[ $FZF_POS == 1 ]] && echo down || echo up; }' \
     --header="$(tabs_line)" \
     --header-first \
     --footer=$'⏎ ir   ⇥ modo   ^x cerrar   ^f favorito   esc salir' \
