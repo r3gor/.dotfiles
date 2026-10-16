@@ -114,7 +114,7 @@ list_windows() {
         | if $mode == "all" then
             group_by(.space) | sort_by([(.[0].space != $ws), .[0].space]) | .[]
             | (.[0].space == $ws) as $c
-            | ("\t" + ("space \(.[0].space)" | paint(if $c then "204;163;41" else "98;106;135" end)) + "\t\t"),
+            | ("\t" + ("   space \(.[0].space)" | paint(if $c then "204;163;41" else "98;106;135" end)) + "\t\t"),
               (.[] | row)
           else .[] | row end )'
 }
@@ -388,7 +388,7 @@ esac
 
 # ---------- bucle principal (dentro de Ghostty) ----------
 # Primera apertura: fijar tamaño y centrar.
-( sleep 0.4; id="$(picker_id)"; [[ -n "$id" ]] && /opt/homebrew/bin/hs -c "centerWindowById($id, 640, 330)" ) >/dev/null 2>&1 &!
+( sleep 0.4; id="$(picker_id)"; [[ -n "$id" ]] && /opt/homebrew/bin/hs -c "centerWindowByIdInPlace($id)" ) >/dev/null 2>&1 &!
 
 while true; do
   zsh "$MINI" --list | fzf \

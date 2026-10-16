@@ -1,10 +1,10 @@
 title = AeroSpace Mini
 font-family = JetBrainsMono NFM
-font-size = 13
-window-width = 64
-window-height = 12
+font-size = 14
+window-width = 72
+window-height = 16
 window-padding-x = 10
-window-padding-y = 8
+window-padding-y = 8,2
 # Sin barra de título ni botones, pero con esquinas redondeadas (combina con borders)
 macos-titlebar-style = hidden
 confirm-close-surface = false
@@ -18,3 +18,4 @@ selection-background = #3a332a
 selection-foreground = #ffcc33
 
 command = /bin/zsh /Users/rogrp/.dotfiles/bin/yabai-mini2
+window-save-state = never
