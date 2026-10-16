@@ -1,0 +1,61 @@
+#!/usr/bin/env sh
+# yabai sin scripting addition (SIP activo). Todos los Spaces en bsp, pero las
+# ventanas nacen flotantes por regla (manage=off); alt-t cambia ese modo para
+# las siguientes ventanas. alt-shift-t / alt-shift-f pasan todo el Space.
+# Los atajos viven en Hammerspoon (~/.hammerspoon/yabai.lua).
+
+yabai -m config focus_follows_mouse off
+yabai -m config mouse_follows_focus off
+yabai -m config window_origin_display focused
+
+# Márgenes del tiling como en AeroSpace;
+# external_bar reserva los 30px de sketchybar (abajo).
+yabai -m config external_bar all:0:30
+yabai -m config top_padding 8
+yabai -m config bottom_padding 8
+yabai -m config left_padding 8
+yabai -m config right_padding 8
+yabai -m config window_gap 16
+yabai -m config window_placement second_child
+
+# --- Reglas (solo al crear la ventana; después puedes moverla/redimensionar libre) ---
+# Limpia reglas previas para poder recargar este archivo sin duplicarlas.
+while yabai -m rule --remove 0 2>/dev/null; do :; done
+
+# Siempre flotantes y con su tamaño propio: apps pequeñas y el picker de Ghostty.
+yabai -m rule --add label=always_float app="^(Calculator|Clock|System Information|Archive Utility|superwhisper)$" manage=off
+yabai -m rule --add label=always_float_picker title="^AeroSpace (Mini|Picker)" manage=off
+
+# Modo "siguiente ventana": FLOAT por defecto. alt-t (Hammerspoon) quita o
+# vuelve a poner estas dos reglas; sketchybar lee su presencia.
+#  new_float: nace flotante.
+#  new_size: 60% x 65% centrada, como alt-shift-. (grid 40 filas x 20 cols).
+yabai -m rule --add label=new_float subrole="^AXStandardWindow$" manage=off
+yabai -m rule --add label=new_size \
+  app!="^(Calculator|Clock|System Information|Archive Utility|superwhisper)$" \
+  title!="^AeroSpace (Mini|Picker)" \
+  subrole="^AXStandardWindow$" \
+  grid=40:20:4:7:12:26
+
+# Las ventanas ya abiertas quedan flotantes SIN moverse (solo manage, no grid),
+# y recién entonces los Spaces pasan a bsp: nada se tilea al arrancar.
+yabai -m rule --apply always_float
+yabai -m rule --apply always_float_picker
+yabai -m rule --apply new_float
+yabai -m config layout bsp
+for sid in $(yabai -m query --spaces | /usr/bin/jq '.[].index'); do
+  yabai -m space "$sid" --layout bsp
+done
+
+# --- sketchybar: avisar cambios (signals nativos, sin polling) ---
+# label= evita duplicados si se recarga este archivo.
+SB=/opt/homebrew/bin/sketchybar
+yabai -m signal --add label=sb_space   event=space_changed   action="$SB --trigger yabai_space_change"
+yabai -m signal --add label=sb_display event=display_changed action="$SB --trigger yabai_space_change"
+yabai -m signal --add label=sb_resized event=window_resized  action="$SB --trigger yabai_window_resized"
+for ev in window_created window_destroyed window_focused window_minimized window_deminimized application_hidden application_visible; do
+  yabai -m signal --add label="sb_$ev" event="$ev" action="$SB --trigger yabai_window_change"
+done
+
+/opt/homebrew/bin/sketchybar --trigger yabai_mode_change 2>/dev/null
+echo "yabai config loaded"

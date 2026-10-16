@@ -1,0 +1,3 @@
+#!/bin/zsh
+# Atajos de Hammerspoon (yabai) -> picker minimal. Uso: yabai-open-mini [ws|all|tabs|favs]
+exec /bin/zsh /Users/rogrp/.dotfiles/bin/yabai-mini --open "${1:-ws}"

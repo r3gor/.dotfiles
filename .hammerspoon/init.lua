@@ -90,12 +90,10 @@ function debugFocusedWindow()
 	hs.alert.show(win:application():name() .. " - " .. win:title())
 end
 
+local getAerospaceLayout
+
 function resizeOnlyIfFloating()
-	local output = hs.execute("/opt/homebrew/bin/aerospace list-windows --focused --format '%{window-layout}'", false)
-
-	local layout = output and output:gsub("%s+", "") or ""
-
-	if layout ~= "floating" then
+	if getAerospaceLayout() ~= "floating" then
 		return
 	end
 
@@ -125,7 +123,11 @@ function moveFocusedWindow(direction)
 	win:setFrame(f)
 end
 
-local function getAerospaceLayout()
+function getAerospaceLayout()
+	-- Sin AeroSpace (yabai en float) todas las ventanas son flotantes.
+	if not hs.application.get("bobko.aerospace") then
+		return "floating"
+	end
 	local output = hs.execute("/opt/homebrew/bin/aerospace list-windows --focused --format '%{window-layout}'", false)
 
 	return output and output:gsub("%s+", "") or ""
@@ -383,6 +385,11 @@ function focusOtherLayer()
 		return
 	end
 	hs.alert.show(toFloating and "Sin ventanas flotantes" or "Sin ventanas en mosaico", 0.8)
+end
+
+-- Atajos de yabai solo cuando AeroSpace no corre (prueba de migración).
+if not hs.application.get("bobko.aerospace") then
+	require("yabai")
 end
 
 hs.hotkey.bind({"cmd", "shift"}, "t", function()

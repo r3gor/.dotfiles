@@ -3,7 +3,10 @@
 source "$CONFIG_DIR/colors.sh"
 source "$CONFIG_DIR/icons.sh"
 
-CPU="$(top -l 1 -n 0 2>/dev/null | awk '/CPU usage/ {gsub(/%/, "", $3); gsub(/,/, "", $3); printf "%.0f", $3}')"
+# Suma del %CPU de todos los procesos / núcleos. `top -l 1` tardaba ~2.5s y
+# consumía un núcleo entero cada 5s; ps responde en milisegundos.
+NCPU="$(sysctl -n hw.logicalcpu)"
+CPU="$(ps -A -o %cpu= | awk -v n="$NCPU" '{s+=$1} END {v=s/n; if (v>100) v=100; printf "%.0f", v}')"
 
 if [ "$CPU" = "" ]; then
   CPU="--"

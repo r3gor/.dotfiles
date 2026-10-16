@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+# Prueba de migración: con yabai corriendo y sin AeroSpace, usa la versión yabai.
+if pgrep -xq yabai && ! pgrep -xq AeroSpace; then
+  exec /usr/bin/env bash "$CONFIG_DIR/sketchybarrc.yabai"
+fi
+
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 AEROSPACE="/opt/homebrew/bin/aerospace"
 source "$CONFIG_DIR/colors.sh"
