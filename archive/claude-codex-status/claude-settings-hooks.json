@@ -1,0 +1,54 @@
+{
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.config/sketchybar/plugins/claude_status_attention.sh\"; jq -r '.message // \"Claude necesita tu atención.\"' | { read -r msg; osascript -e 'on run argv\ndisplay notification (item 1 of argv) with title \"Claude Code\" sound name \"Glass\"\nend run' \"$msg\"; } 2>/dev/null || true",
+            "type": "command"
+          }
+        ],
+        "matcher": "permission_prompt"
+      },
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.config/sketchybar/plugins/claude_status_idle.sh\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "idle_prompt"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.config/sketchybar/plugins/claude_status_working.sh\"",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "if \"$HOME/.config/sketchybar/plugins/claude_status_done.sh\"; then osascript -e 'display notification \"Claude terminó su tarea. Vuelve a la sesión para continuar.\" with title \"Claude Code\" sound name \"Glass\"' 2>/dev/null || true; fi",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.config/sketchybar/plugins/claude_status_working.sh\"",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}

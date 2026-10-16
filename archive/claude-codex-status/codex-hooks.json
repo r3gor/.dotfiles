@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.config/sketchybar/plugins/codex_status_attention.sh\"; osascript -e 'display notification \"Codex necesita tu atención para continuar.\" with title \"Codex\" sound name \"Glass\"' 2>/dev/null || true",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "if \"$HOME/.config/sketchybar/plugins/codex_status_done.sh\"; then osascript -e 'display notification \"Codex terminó su tarea. Vuelve a la sesión para continuar.\" with title \"Codex\" sound name \"Glass\"' 2>/dev/null || true; fi",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.config/sketchybar/plugins/codex_status_working.sh\"",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.config/sketchybar/plugins/codex_status_working.sh\"",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}

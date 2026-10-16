@@ -1,0 +1,107 @@
+sketchybar --add item claude_gap left \
+  --set claude_gap \
+    display=active \
+    drawing=off \
+    width=10 \
+    icon.drawing=off \
+    label.drawing=off \
+    background.drawing=off
+
+sketchybar --add item claude_icon left \
+  --set claude_icon \
+    display=active \
+    drawing=off \
+    padding_left=4 \
+    padding_right=2 \
+    icon.drawing=off \
+    label.drawing=off \
+    background.drawing=on \
+    background.color=0x00000000 \
+    background.border_width=0 \
+    background.image="app.com.anthropic.claudefordesktop" \
+    background.image.drawing=on \
+    background.image.scale=0.50 \
+    background.image.padding_left=3 \
+    background.image.padding_right=1 \
+    click_script="$PLUGIN_DIR/claude_status_clear.sh"
+
+sketchybar --add item claude_alert left \
+  --set claude_alert \
+    display=active \
+    drawing=off \
+    icon.drawing=off \
+    label.drawing=on \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.width=24 \
+    label.align=left \
+    label.padding_left=3 \
+    label.padding_right=5 \
+    background.drawing=off \
+    update_freq=1 \
+    updates=off \
+    script="$PLUGIN_DIR/claude_status_tick.sh" \
+    click_script="$PLUGIN_DIR/claude_status_clear.sh"
+
+sketchybar --add bracket claude_card claude_icon claude_alert \
+  --set claude_card \
+    display=active \
+    background.drawing=on \
+    background.color="$SECTION_BG" \
+    background.corner_radius=$BAR_CORNER_RADIUS \
+    background.height=$BAR_HEIGHT \
+    background.border_width=1 \
+    background.border_color="$ITEM_BORDER"
+
+sketchybar --add item codex_gap left \
+  --set codex_gap \
+    display=active \
+    drawing=off \
+    width=10 \
+    icon.drawing=off \
+    label.drawing=off \
+    background.drawing=off
+
+sketchybar --add item codex_icon left \
+  --set codex_icon \
+    display=active \
+    drawing=off \
+    padding_left=4 \
+    padding_right=2 \
+    icon.drawing=off \
+    label.drawing=off \
+    background.drawing=on \
+    background.color=0x00000000 \
+    background.border_width=0 \
+    background.image="app.com.openai.codex" \
+    background.image.drawing=on \
+    background.image.scale=0.50 \
+    background.image.padding_left=3 \
+    background.image.padding_right=1 \
+    click_script="$PLUGIN_DIR/codex_status_clear.sh"
+
+sketchybar --add item codex_alert left \
+  --set codex_alert \
+    display=active \
+    drawing=off \
+    icon.drawing=off \
+    label.drawing=on \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.width=24 \
+    label.align=left \
+    label.padding_left=3 \
+    label.padding_right=5 \
+    background.drawing=off \
+    update_freq=1 \
+    updates=off \
+    script="$PLUGIN_DIR/codex_status_tick.sh" \
+    click_script="$PLUGIN_DIR/codex_status_clear.sh"
+
+sketchybar --add bracket codex_card codex_icon codex_alert \
+  --set codex_card \
+    display=active \
+    background.drawing=on \
+    background.color="$SECTION_BG" \
+    background.corner_radius=$BAR_CORNER_RADIUS \
+    background.height=$BAR_HEIGHT \
+    background.border_width=1 \
+    background.border_color="$ITEM_BORDER"
