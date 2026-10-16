@@ -158,8 +158,10 @@ bind({ "alt" }, "c", function() hs.application.launchOrFocus("Clock") end)
 bind({ "alt" }, "m", function() hs.application.launchOrFocus("Obsidian") end)
 
 -- Picker minimal (fzf en Ghostty, ~/.dotfiles/bin/yabai-mini)
+-- yabai-open-mini2 = versión con iconos/grupos/pestañas; para volver: yabai-open-mini
+local PICKER = "/Users/rogrp/.dotfiles/bin/yabai-open-mini2"
 local function picker(mode)
-	hs.task.new("/bin/zsh", nil, { "/Users/rogrp/.dotfiles/bin/yabai-open-mini", mode }):start()
+	hs.task.new("/bin/zsh", nil, { PICKER, mode }):start()
 end
 bind({ "alt" }, "tab", function() picker("all") end)
 bind({ "alt" }, ".", function() picker("ws") end)
