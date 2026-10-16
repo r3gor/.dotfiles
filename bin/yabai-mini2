@@ -378,11 +378,10 @@ case "$1" in
     esac
     exit 0 ;;
   --pick)  pick_item "$2" "$3"; exit 0 ;;
-  # Al cargar: saltar filas informativas y, si arriba está la ventana actual,
-  # dejar el cursor en la segunda (alt-tab + enter cambia de ventana), pero la
-  # actual sigue siendo seleccionable.
+  # Al cargar: saltar filas informativas (sin clave). La ventana actual va
+  # primera y queda seleccionada.
   --start-pos)
-    [[ -z "$2" || ( "$2" == "win:$(state_value previous_window_id)" && "$3" -gt 1 ) ]] && print down
+    [[ -z "$2" ]] && print down
     exit 0 ;;
   --hide)  hide_to_previous; exit 0 ;;
   --close) close_item "$2" "$3"; exit 0 ;;
@@ -409,7 +408,7 @@ while true; do
     --no-scrollbar \
     --prompt="$(prompt_for "$(current_mode)")" \
     --ansi \
-    --bind "load:transform:$SELF --start-pos {1} \$FZF_MATCH_COUNT" \
+    --bind "load:transform:$SELF --start-pos {1}" \
     --bind 'result:transform:[[ -z {1} ]] && echo down' \
     --bind 'down,ctrl-n,ctrl-j:down+transform:[[ -z {1} ]] && echo down' \
     --bind 'up,ctrl-p,ctrl-k:up+transform:[[ -z {1} ]] && { [[ $FZF_POS == 1 ]] && echo down || echo up; }' \
