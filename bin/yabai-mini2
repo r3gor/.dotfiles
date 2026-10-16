@@ -64,8 +64,7 @@ fzf_post() {
   /usr/bin/curl -s -m 1 -XPOST "localhost:$PORT" -d "$1" >/dev/null 2>&1
 }
 
-# Pestañas de modo (ancho fijo, la activa en dorado invertido) + atajos: van en el pie.
-KEYS=$'⏎ ir   ⇥ modo   ^x cerrar   ^f favorito   esc salir'
+# Pestañas de modo (ancho fijo, la activa en dorado invertido): van en el pie.
 tabs_line() {
   local cur="$(current_mode)" m t out=""
   for m in $MODES; do
@@ -76,7 +75,7 @@ tabs_line() {
   print -r -- "$out"
 }
 
-footer_text() { print -r -- "$(tabs_line)"$'\n'"$KEYS"; }
+footer_text() { tabs_line; }
 
 refresh_action() {
   print -r -- "reload($SELF --list)+change-prompt($(prompt_for "$(current_mode)"))+change-footer($(footer_text))+clear-query+first+clear-screen"
