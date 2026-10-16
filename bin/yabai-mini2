@@ -55,7 +55,7 @@ current_mode() {
 
 prompt_for() {
   case "$1" in
-    ws)   print -r -- "ws$(state_value workspace) ❯ " ;;
+    ws)   print -r -- "$(state_value workspace) ❯ " ;;
     *)    print -r -- "❯ " ;;  # el modo ya se ve en las pestañas
   esac
 }
@@ -68,8 +68,8 @@ fzf_post() {
 tabs_line() {
   local cur="$(current_mode)" m out=""
   for m in $MODES; do
-    if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;14;17;23;48;2;255;204;51m '"$m"$' \e[0m  '
-    else out+=$'\e[38;2;170;178;204m '"$m"$' \e[0m  '; fi
+    if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;14;17;23;48;2;255;204;51m '"$m"$' \e[0m '
+    else out+=$'\e[38;2;170;178;204m '"$m"$' \e[0m '; fi
   done
   print -r -- "$out"
 }
@@ -95,12 +95,12 @@ list_windows() {
     def icon: {
       "Google Chrome": ["", "79;142;247"], "Safari": ["", "79;142;247"],
       "Ghostty": ["", "200;211;245"], "Terminal": ["", "200;211;245"],
-      "Claude": ["", "217;119;87"], "Spotify": ["", "30;215;96"],
+      "Claude": ["✻", "217;119;87"], "Spotify": ["", "30;215;96"],
       "Finder": ["", "92;170;255"], "Obsidian": ["", "139;108;239"],
       "Code": ["", "64;150;230"], "Visual Studio Code": ["", "64;150;230"],
       "Slack": ["", "224;30;90"], "Notion": ["", "230;230;230"],
       "Mail": ["", "92;170;255"], "Calendar": ["", "255;117;127"],
-      "FortiClient": ["", "220;70;60"], "WhatsApp": ["", "37;211;102"]
+      "FortiClient": ["", "220;70;60"], "Docker Desktop": ["", "29;99;237"], "ChatGPT": ["✦", "230;230;230"], "WhatsApp": ["", "37;211;102"]
     }[.app] // ["", "125;134;168"];
     def pad($n): (. + (" " * $n))[:$n];
     def bold: esc + "[1;38;2;245;246;250m" + . + esc + "[0m";
@@ -409,7 +409,6 @@ while true; do
     --bind 'up,ctrl-p,ctrl-k:up+transform:[[ -z {1} ]] && { [[ $FZF_POS == 1 ]] && echo down || echo up; }' \
     --header="$(tabs_line)" \
     --header-first \
-    --footer-border=none \
     --footer=$'⏎ ir   ⇥ modo   ^x cerrar   ^f favorito   esc salir' \
     --pointer='▌' \
     --color='bg:-1,bg+:#3a332a,fg:#e6e9f4,footer:#a0a8c4,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e2e2e8,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a0a8c4,spinner:#ffcc33' \
