@@ -204,26 +204,15 @@ sketchybar --add bracket left_cluster '/space\..*/' chevron front_app window_cou
     background.border_width=1 \
     background.border_color="$ITEM_BORDER"
 
-# Reloj: fecha en blanco negrita, hora más apagada (clock_time). Un solo script.
 sketchybar --add item clock center \
   --set clock \
     update_freq=1 \
     icon="$ICON_CLOCK" \
     icon.color="$FG" \
-    label.color="$FG" \
+    label.color=0xffffffff \
     label.font=".AppleSystemUIFont:Bold:13.0" \
-    label.padding_right=4 \
     click_script="open -a Calendar" \
     script="$PLUGIN_DIR/yabai_clock.sh" \
-  --add item clock_time center \
-  --set clock_time \
-    icon.drawing=off \
-    label.color="$FG_SUBTLE" \
-    label.font=".AppleSystemUIFont:Medium:13.0" \
-    label.padding_left=4 \
-    click_script="open -a Calendar" \
-  --add bracket clock_group clock clock_time \
-  --set clock_group \
     background.drawing=on \
     background.color="$SECTION_BG" \
     background.corner_radius=$BAR_CORNER_RADIUS \
