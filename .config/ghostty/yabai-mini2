@@ -2,7 +2,7 @@ title = AeroSpace Mini
 font-family = JetBrainsMono NFM
 font-size = 14
 window-width = 72
-window-height = 19
+window-height = 15
 window-padding-x = 10
 window-padding-y = 8,0
 # Sin barra de título ni botones, pero con esquinas redondeadas (combina con borders)
