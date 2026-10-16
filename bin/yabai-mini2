@@ -114,8 +114,7 @@ list_windows() {
         | if $mode == "all" then
             group_by(.space) | sort_by([(.[0].space != $ws), .[0].space]) | .[]
             | (.[0].space == $ws) as $c
-            | ("\t" + (("── space \(.[0].space)" + (if $c then " · actual" else "" end) + " ──")
-                 | paint(if $c then "1;38;2;255;204;51" else "1;38;2;160;168;196" end | sub("^1;38;2;"; "1;38;2;"))) + "\t\t"),
+            | ("\t" + ("space \(.[0].space)" | paint(if $c then "204;163;41" else "98;106;135" end)) + "\t\t"),
               (.[] | row)
           else .[] | row end )'
 }
