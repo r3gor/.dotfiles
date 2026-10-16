@@ -8,9 +8,9 @@ window-padding-y = 8,0
 # Sin barra de título ni botones, pero con esquinas redondeadas (combina con borders)
 macos-titlebar-style = hidden
 confirm-close-surface = false
-background = #0f0f0f
+background = #000000
 foreground = #ebebeb
-background-opacity = 0.82
+background-opacity = 0.95
 background-blur-radius = 10
 cursor-style = bar
 cursor-color = #ffcc33
