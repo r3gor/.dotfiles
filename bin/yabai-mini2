@@ -4,6 +4,7 @@
 #   all   ventanas de todos los workspaces     (alt-p)
 #   tabs  pestañas de Google Chrome            (alt-g)
 #   favs  favoritos propios (Ctrl-F en tabs)   (alt-shift-g)
+#   tmux  ventanas de tmux (socket normal, no las de agent-manager)
 # yabai-mini2: yabai-mini con iconos, grupos por Space, pestañas de modo y pie de ayuda.
 # Versión yabai de aerospace-mini. La ventana vive escondida en el último Space y fzf nunca se cierra:
 # `--open MODO` le pide recargar por --listen y la trae al workspace actual.
@@ -34,7 +35,7 @@ TITLE="AeroSpace Mini"
 FAV_DIR="/Users/rogrp/.config/aerospace-mini"
 FAV_FILE="$FAV_DIR/favoritos.tsv"   # formato: título<TAB>url
 TABS_ORIG="/tmp/aerospace-mini-tabs-orig"  # pestañas activas antes del preview
-MODES=(ws all tabs favs)
+MODES=(ws all tabs favs tmux)
 
 # ---------- estado ----------
 state_value() {
@@ -116,6 +117,38 @@ list_windows() {
     | ($head[] | row),
       ( $w | map(select((.id | tostring) != $cur)) | sort_by([(.space != $ws), .space])
         | .[] | row )'
+}
+
+# ---------- tmux ----------
+# Socket normal (sin $TMUX: el picker puede heredar el de agent-manager).
+TMUX_BIN=/opt/homebrew/bin/tmux
+tmx() { env -u TMUX "$TMUX_BIN" "$@"; }
+
+# sesión:ventana  nombre  ruta. La ventana activa de la sesión enganchada va primera.
+list_tmux() {
+  tmx list-windows -a -F $'#{session_attached}#{window_active}\t#{session_name}:#{window_index}\t#{session_name}\t#{window_index}\t#{window_name}\t#{pane_current_path}' 2>/dev/null \
+  | awk -F'\t' -v home="$HOME" '
+    {
+      path = $6; sub("^" home, "~", path)
+      col = sprintf("\033[38;2;46;204;113m\033[0m  \033[1m%s\033[0m\033[38;2;138;138;138m:%-*s\033[0m", $3, 16 - length($3), $4)
+      line = sprintf("tmux:%s\t%s\t%s  \033[38;2;138;138;138m%s\033[0m\t", $2, col, $5, path)
+      if ($1 == "11") head = line; else rest[++n] = line
+    }
+    END { if (head != "") print head; for (i = 1; i <= n; i++) print rest[i] }'
+}
+
+# Cambia el cliente de tmux (tu Ghostty) a esa ventana y lo enfoca; si no hay
+# ninguno enganchado, abre un Ghostty nuevo con la sesión.
+jump_tmux() {
+  local target="$1" client id
+  client="$(tmx list-clients -F '#{client_activity} #{client_name}' 2>/dev/null | sort -rn | awk 'NR == 1 { print $2 }')"
+  if [[ -n "$client" ]]; then
+    tmx switch-client -c "$client" -t "$target" 2>/dev/null
+    id="$(yabai_windows | awk -F'\t' '$3 == "Ghostty" && $4 ~ /tmux/ { print $1; exit }')"
+    [[ -n "$id" ]] && focus_window "$id"
+  else
+    open -na Ghostty --args -e "$TMUX_BIN" attach-session -t "$target"
+  fi
 }
 
 # ---------- Chrome ----------
@@ -313,6 +346,7 @@ pick_item() {
     win:*) restore_tabs; focus_window "${key#win:}" ;;
     tab:*) local r="${key#tab:}"; restore_tabs "${r%%:*}"; jump_tab "$r" ;;
     fav:*) restore_tabs; open_url "$url" ;;
+    tmux:*) jump_tmux "${key#tmux:}" ;;
     *) return 1 ;;
   esac
   hide_picker
@@ -321,7 +355,8 @@ pick_item() {
 cycle_mode() {
   local i=${MODES[(Ie)$(current_mode)]}
   (( i == 0 )) && i=1
-  if [[ "$1" == prev ]]; then i=$(( (i + 2) % 4 + 1 )); else i=$(( i % 4 + 1 )); fi
+  local n=${#MODES}
+  if [[ "$1" == prev ]]; then i=$(( (i + n - 2) % n + 1 )); else i=$(( i % n + 1 )); fi
   [[ "$(current_mode)" == tabs ]] && restore_tabs
   set_state mode "${MODES[$i]}"
   [[ "${MODES[$i]}" == tabs ]] && save_tab_state
@@ -374,6 +409,7 @@ case "$1" in
       all)  list_windows all ;;
       tabs) list_tabs ;;
       favs) list_favs ;;
+      tmux) list_tmux ;;
       *)    list_windows ws ;;
     esac
     exit 0 ;;
