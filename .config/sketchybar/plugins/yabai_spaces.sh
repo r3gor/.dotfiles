@@ -22,6 +22,11 @@ hidden="$(printf '%s\n' "$spaces" | awk '$1 > m { m = $1 } END { print m }')"
 
 while read -r sid display focused nwin; do
   [ "$sid" = "$hidden" ] && continue
+  # FOCUS lo manda Hammerspoon al pulsar alt-N, antes de que macOS termine la
+  # transición: se pinta el destino al instante; yabai confirma después.
+  if [ -n "$FOCUS" ]; then
+    if [ "$sid" = "$FOCUS" ]; then focused=true; else focused=false; fi
+  fi
   shown="$shown$sid "
   # Activo: número dorado en negrita. Con ventanas: blanco. Vacío: tenue.
   font=".AppleSystemUIFont:Regular:13.0"

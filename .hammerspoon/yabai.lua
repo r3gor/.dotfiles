@@ -42,6 +42,7 @@ for i, key in ipairs(spaceKeys) do
 	-- Ir al Space
 	bind({ "alt" }, key, function()
 		yabai("space", "--focus", n)
+		hs.task.new("/opt/homebrew/bin/sketchybar", nil, { "--trigger", "yabai_space_change", "FOCUS=" .. n }):start()
 	end)
 	-- Mover ventana y quedarse en el Space actual
 	bind({ "alt", "shift" }, key, function()
