@@ -411,6 +411,7 @@ while true; do
     --bind 'result:transform:[[ -z {1} ]] && echo down' \
     --bind 'down,ctrl-n,ctrl-j:down+transform:[[ -z {1} ]] && echo down' \
     --bind 'up,ctrl-p,ctrl-k:up+transform:[[ -z {1} ]] && { [[ $FZF_POS == 1 ]] && echo down || echo up; }' \
+    --footer-border=none \
     --footer="$(footer_text)" \
     --pointer='▌' \
     --color='bg:-1,bg+:#3a332a,fg:#e6e9f4,footer:#a0a8c4,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e2e2e8,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a0a8c4,spinner:#ffcc33' \
