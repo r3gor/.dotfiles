@@ -55,10 +55,8 @@ current_mode() {
 
 prompt_for() {
   case "$1" in
-    ws)   print -r -- "space $(state_value workspace) ❯ " ;;
-    all)  print -r -- "all ❯ " ;;
-    tabs) print -r -- "tabs ❯ " ;;
-    favs) print -r -- "favs ❯ " ;;
+    ws)   print -r -- "ws$(state_value workspace) ❯ " ;;
+    *)    print -r -- "❯ " ;;  # el modo ya se ve en las pestañas
   esac
 }
 
@@ -411,6 +409,7 @@ while true; do
     --bind 'up,ctrl-p,ctrl-k:up+transform:[[ -z {1} ]] && { [[ $FZF_POS == 1 ]] && echo down || echo up; }' \
     --header="$(tabs_line)" \
     --header-first \
+    --footer-border=none \
     --footer=$'⏎ ir   ⇥ modo   ^x cerrar   ^f favorito   esc salir' \
     --pointer='▌' \
     --color='bg:-1,bg+:#3a332a,fg:#e6e9f4,footer:#a0a8c4,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e2e2e8,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a0a8c4,spinner:#ffcc33' \
