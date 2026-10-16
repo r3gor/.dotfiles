@@ -169,18 +169,11 @@ sketchybar --add item new_mode.f left \
     updates=on \
     icon.drawing=off \
     label="F" \
-    label.font=".AppleSystemUIFont:Heavy:10.0" \
-    label.color="$FG_SUBTLE" \
-    label.padding_left=7 \
-    label.padding_right=7 \
-    padding_left=2 \
-    padding_right=10 \
-    background.color=0x00000000 \
-    background.border_color="$FG_SUBTLE" \
-    background.border_width=1 \
-    background.height=17 \
-    background.corner_radius=9 \
-    background.drawing=on \
+    label.font=".AppleSystemUIFont:Bold:13.0" \
+    label.color="$ACTIVE_SPACE" \
+    label.padding_left=6 \
+    label.padding_right=10 \
+    background.drawing=off \
     script="$PLUGIN_DIR/yabai_new_mode.sh" \
   --subscribe new_mode.f yabai_mode_change
 
