@@ -1,6 +1,10 @@
 # XDG
 export XDG_CONFIG_HOME="$HOME/.config"
 
+# Editor (Ctrl+G en Claude Code, git, etc.)
+export EDITOR=nvim
+export VISUAL=nvim
+
 # NVM
 export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
@@ -36,6 +40,9 @@ alias ls='eza --icons --group-directories-first'
 alias ll='eza -la --icons --git --group-directories-first'
 alias la='eza -a --icons --group-directories-first'
 alias lt='eza --tree --icons --level=2'
+
+# Abrir Finder en un directorio (por defecto el actual): finder, finder ., finder ~/Downloads
+finder() { open "${1:-.}"; }
 
 
 # Carapace (mejor integrado)
@@ -104,3 +111,8 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
 
 export CLOUDSDK_PYTHON="/opt/homebrew/bin/python3.12"
+
+# Added by Antigravity IDE
+export PATH="/Users/rogrp/.antigravity-ide/antigravity-ide/bin:$PATH"
+# Added by Antigravity CLI installer
+export PATH="/Users/rogrp/.local/bin:$PATH"
