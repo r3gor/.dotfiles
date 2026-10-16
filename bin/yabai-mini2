@@ -71,7 +71,7 @@ tabs_line() {
   local cur="$(current_mode)" m out=""
   for m in $MODES; do
     if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;14;17;23;48;2;255;204;51m '"$m"$' \e[0m  '
-    else out+=$'\e[38;2;125;134;168m '"$m"$' \e[0m  '; fi
+    else out+=$'\e[38;2;170;178;204m '"$m"$' \e[0m  '; fi
   done
   print -r -- "$out"
 }
@@ -93,7 +93,7 @@ list_windows() {
   "$YABAI" "${args[@]}" 2>/dev/null | "$JQ" -r --arg t "$TITLE" --arg cur "$cur" --arg mode "$mode" \
     --argjson ws "${ws:-0}" --argjson hid "$(hidden_space)" '
     def esc: "\u001b";
-    def paint($rgb): esc + "[38;2;" + $rgb + "m" + . + esc + "[0m";
+    def paint($rgb): esc + "[" + (if ($rgb | startswith("1;")) then $rgb else "38;2;" + $rgb end) + "m" + . + esc + "[0m";
     def icon: {
       "Google Chrome": ["", "79;142;247"], "Safari": ["", "79;142;247"],
       "Ghostty": ["", "200;211;245"], "Terminal": ["", "200;211;245"],
@@ -105,7 +105,8 @@ list_windows() {
       "FortiClient": ["", "220;70;60"], "WhatsApp": ["", "37;211;102"]
     }[.app] // ["", "125;134;168"];
     def pad($n): (. + (" " * $n))[:$n];
-    def row: "win:\(.id)\t" + (icon as $i | $i[0] | paint($i[1])) + "  " + (.app | pad(14)) + "\t" + (if .title == "" then .app else .title end) + "\t";
+    def bold: esc + "[1;38;2;245;246;250m" + . + esc + "[0m";
+    def row: "win:\(.id)\t" + (icon as $i | $i[0] | paint($i[1])) + "  " + (.app | pad(14) | bold) + "\t" + (if .title == "" then .app else .title end) + "\t";
     [ .[] | select(.subrole == "AXStandardWindow" and .space != $hid and (.title | contains($t) | not)) ] as $w
     | ($w | map(select((.id | tostring) == $cur))) as $head
     | (if ($head | length) > 0 then ($head[0] | row) else "\t(no active window)\t\t" end),
@@ -114,7 +115,7 @@ list_windows() {
             group_by(.space) | sort_by([(.[0].space != $ws), .[0].space]) | .[]
             | (.[0].space == $ws) as $c
             | ("\t" + (("── space \(.[0].space)" + (if $c then " · actual" else "" end) + " ──")
-                 | paint(if $c then "255;204;51" else "125;134;168" end)) + "\t\t"),
+                 | paint(if $c then "1;38;2;255;204;51" else "1;38;2;160;168;196" end | sub("^1;38;2;"; "1;38;2;"))) + "\t\t"),
               (.[] | row)
           else .[] | row end )'
 }
@@ -411,7 +412,7 @@ while true; do
     --header-first \
     --footer=$'⏎ ir   ⇥ modo   ^x cerrar   ^f favorito   esc salir' \
     --pointer='▌' \
-    --color='bg:-1,bg+:#3a332a,fg:#c8d3f5,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e2e2e8,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#7d86a8,spinner:#ffcc33' \
+    --color='bg:-1,bg+:#3a332a,fg:#e6e9f4,footer:#a0a8c4,fg+:#ffcc33:bold,hl:#ffc777,hl+:#ffcc33:bold,query:#e2e2e8,prompt:#ffcc33:bold,pointer:#ffcc33,gutter:-1,header:#a0a8c4,spinner:#ffcc33' \
     --bind "focus:execute-silent($SELF --preview-item {1} >/dev/null 2>&1 &)" \
     --bind "enter:execute-silent($SELF --pick {1} {4})+clear-query" \
     --bind "esc:execute-silent($SELF --hide)+clear-query" \
