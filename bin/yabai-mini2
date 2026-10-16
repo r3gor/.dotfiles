@@ -73,7 +73,9 @@ tabs_line() {
     if [[ "$m" == "$cur" ]]; then out+=$'\e[1;38;2;20;20;20;48;2;255;204;51m'"$t"$'\e[0m '
     else out+=$'\e[38;2;168;168;168m'"$t"$'\e[0m '; fi
   done
-  print -r -- "$out"
+  # Centradas en el ancho de la ventana (window-width de Ghostty).
+  local cols=72 width=$(( ${#MODES} * 7 ))
+  print -r -- "${(l:$(( (cols - width) / 2 )):: :)}$out"
 }
 
 footer_text() { tabs_line; }
