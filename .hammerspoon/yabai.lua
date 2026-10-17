@@ -56,6 +56,30 @@ for i, key in ipairs(spaceKeys) do
 	end)
 end
 
+-- alt-a: el Space del segundo monitor (el primero que no está en el principal).
+-- Mismos modificadores que alt-N: shift mueve la ventana, ctrl-shift la sigue.
+local function secondSpace(cb)
+	query({ "-m", "query", "--spaces" }, function(spaces)
+		for _, sp in ipairs(spaces or {}) do
+			if spaces and sp.display ~= 1 then return cb(tostring(sp.index)) end
+		end
+	end)
+end
+bind({ "alt" }, "a", function()
+	secondSpace(function(n)
+		yabai("space", "--focus", n)
+		hs.task.new("/opt/homebrew/bin/sketchybar", nil, { "--trigger", "yabai_space_change", "FOCUS=" .. n }):start()
+	end)
+end)
+bind({ "alt", "shift" }, "a", function()
+	secondSpace(function(n) yabai("window", "--space", n) end)
+end)
+bind({ "alt", "ctrl", "shift" }, "a", function()
+	secondSpace(function(n)
+		hs.task.new(YABAI, function() yabai("space", "--focus", n) end, { "-m", "window", "--space", n }):start()
+	end)
+end)
+
 -- Foco direccional entre ventanas del Space actual.
 -- yabai --focus <dir> solo ve ventanas en tiling; en float no encuentra ninguna,
 -- así que se resuelve por geometría: la más cercana en esa dirección (mismo

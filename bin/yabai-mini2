@@ -19,7 +19,7 @@ PORT=6266
 
 # ---------- yabai ----------
 # El último Space hace de "workspace Z": ahí se esconde el picker.
-hidden_space() { "$YABAI" -m query --spaces 2>/dev/null | "$JQ" -r 'map(.index) | max'; }
+hidden_space() { "$YABAI" -m query --spaces 2>/dev/null | "$JQ" -r 'map(select(.display == 1) | .index) | max'; }
 focused_space() { "$YABAI" -m query --spaces --space 2>/dev/null | "$JQ" -r '.index'; }
 focused_window() { "$YABAI" -m query --windows --window 2>/dev/null | "$JQ" -r '.id // empty'; }
 focus_window() { "$YABAI" -m window --focus "$1" 2>/dev/null; }

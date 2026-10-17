@@ -17,8 +17,8 @@ spaces="$(/usr/bin/jq -nr --argjson sp "$("$YABAI" -m query --spaces 2>/dev/null
 
 args=()
 shown=" "
-# El último Space es donde se esconde el picker (yabai-mini): no se muestra.
-hidden="$(printf '%s\n' "$spaces" | awk '$1 > m { m = $1 } END { print m }')"
+# El último Space del monitor principal esconde el picker (yabai-mini): no se muestra.
+hidden="$(printf '%s\n' "$spaces" | awk '$2 == 1 && $1 > m { m = $1 } END { print m }')"
 
 while read -r sid display focused nwin; do
   [ "$sid" = "$hidden" ] && continue
@@ -28,11 +28,13 @@ while read -r sid display focused nwin; do
     if [ "$sid" = "$FOCUS" ]; then focused=true; else focused=false; fi
   fi
   shown="$shown$sid "
+  # El segundo monitor tiene su propio Space, que se llama A (alt-a).
+  lbl="$sid"; [ "$display" != 1 ] && lbl="A"
   # Activo: número dorado en negrita. Con ventanas: blanco. Vacío: tenue.
   font=".AppleSystemUIFont:Regular:13.0"
   if [ "$nwin" -gt 0 ]; then color="$FG"; else color="$FG_SUBTLE"; fi
   if [ "$focused" = "true" ]; then color="$ACTIVE_SPACE"; font=".AppleSystemUIFont:Black:13.0"; fi
-  args+=(--set "space.$sid" drawing=on display="$display" label="$sid" label.color="$color" \
+  args+=(--set "space.$sid" drawing=on display="$display" label="$lbl" label.color="$color" \
     label.font="$font" label.width=14 padding_left=9 padding_right=9 \
     background.drawing=off label.background.drawing=off)
 done <<<"$spaces"
