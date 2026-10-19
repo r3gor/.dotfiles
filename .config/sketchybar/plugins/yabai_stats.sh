@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # CPU siempre visible (gris si va bien). Disco y RAM solo si piden atención (>= 70 %).
-# Ámbar desde 70 %, rojo desde 90 %. Un solo script para los tres, así el
+# Ámbar desde 70 %, rojo desde 90 %, solo en el icono; el número va en blanco. Un solo script para los tres, así el
 # separador "|" se oculta cuando no queda ninguno visible.
 
 source "$CONFIG_DIR/colors.sh"
@@ -22,7 +22,7 @@ stat() { # item valor icono [always]
   elif [ "$4" = always ]; then color="$FG_SUBTLE"; else
     args+=(--set "$item" drawing=off); return; fi
   any=on
-  args+=(--set "$item" drawing=on icon="$icon" icon.color="$color" label="${v}%" label.color="$color")
+  args+=(--set "$item" drawing=on icon="$icon" icon.color="$color" label="${v}%" label.color="$FG")
 }
 stat cpu "$cpu" "$ICON_CPU" always
 stat storage "$disk" "$ICON_STORAGE"
