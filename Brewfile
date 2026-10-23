@@ -1,0 +1,46 @@
+# VM de trabajo: brew bundle --file ~/.dotfiles/Brewfile
+
+# Terminal
+brew "git"
+brew "gh"
+brew "neovim"
+brew "tmux"
+brew "fzf"
+brew "ripgrep"
+brew "jq"
+brew "lazygit"
+brew "git-delta"
+brew "eza"
+brew "starship"
+brew "carapace"
+brew "atuin"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "zsh-history-substring-search"
+brew "zsh-vi-mode"
+brew "zsh-completions"
+
+# Desarrollo
+brew "nvm"
+brew "go"
+brew "deno"
+brew "kubectx"
+brew "postgresql@16"
+
+# Apps
+cask "ghostty"
+cask "visual-studio-code"
+cask "gcloud-cli"
+cask "font-jetbrains-mono-nerd-font"
+cask "font-hack-nerd-font"
+cask "postman"
+cask "datagrip"
+cask "google-chrome"
+cask "slack"
+cask "maccy"
+
+vscode "vscodevim.vim"
+vscode "dbaeumer.vscode-eslint"
+vscode "eamodio.gitlens"
+vscode "ms-vscode.vscode-typescript-next"
+vscode "haphazarddev.oil-code"

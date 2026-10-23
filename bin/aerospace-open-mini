@@ -1,3 +1,0 @@
-#!/bin/zsh
-# Atajos de AeroSpace -> picker minimal. Uso: aerospace-open-mini [ws|all|tabs|favs]
-exec /bin/zsh /Users/rogrp/.dotfiles/bin/aerospace-mini --open "${1:-ws}"

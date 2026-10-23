@@ -14,11 +14,11 @@
 
 [merge]
   conflictstyle = diff3
-	tool = meld
+	tool = nvimdiff
 
 [diff]
   colorMoved = default
-	tool = meld
+	tool = nvimdiff
 
 [alias]
   lg1 = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)'
@@ -30,9 +30,5 @@
   pullh = !git pull origin \"$(git rev-parse --abbrev-ref HEAD)\"
   pushh = !git push origin \"$(git rev-parse --abbrev-ref HEAD)\"
 	commitdate = !git commit -m \"$(date -u +%b\\ %d\\ %Y)\"
-[difftool "meld"]
-	cmd = flatpak run org.gnome.meld \"$LOCAL\" \"$REMOTE\"
-[mergetool "meld"]
-	cmd = flatpak run org.gnome.meld \"$LOCAL\" \"$BASE\" \"$REMOTE\" --output \"$MERGED\"
 [includeIf "gitdir:~/falabella/"]
-	path = /Users/rogrp/.gitconfig-falabella
+	path = ~/.gitconfig-falabella

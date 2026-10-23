@@ -103,10 +103,9 @@ backup_and_link $DOTFILES_DIR/.zshrc ~/.zshrc
 backup_and_link "$DOTFILES_DIR/.config/nvim" ~/.config/nvim
 backup_and_link "$DOTFILES_DIR/.config/starship.toml" ~/.config/starship.toml
 backup_and_link "$DOTFILES_DIR/.config/zsh" ~/.config/zsh
-backup_and_link "$DOTFILES_DIR/.config/aerospace" ~/.config/aerospace
 backup_and_link "$DOTFILES_DIR/.config/ghostty" ~/.config/ghostty
-backup_and_link "$DOTFILES_DIR/.config/sketchybar" ~/.config/sketchybar
-install_local_bin_scripts
+backup_and_link "$DOTFILES_DIR/.config/lazygit" ~/.config/lazygit
+backup_and_link "$DOTFILES_DIR/.config/atuin" ~/.config/atuin
 install_zsh_plugins
 install_agent_skills
 # backup_and_link "$DOTFILES_DIR/.config/i3" ~/.config/i3

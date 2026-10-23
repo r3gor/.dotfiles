@@ -113,6 +113,5 @@ export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
 export CLOUDSDK_PYTHON="/opt/homebrew/bin/python3.12"
 
 # Added by Antigravity IDE
-export PATH="/Users/rogrp/.antigravity-ide/antigravity-ide/bin:$PATH"
 # Added by Antigravity CLI installer
 export PATH="/Users/rogrp/.local/bin:$PATH"
