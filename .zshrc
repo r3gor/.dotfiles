@@ -110,7 +110,6 @@ add-zle-hook-widget line-init rogrp_history_keybindings
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
 
-export CLOUDSDK_PYTHON="/opt/homebrew/bin/python3.12"
 
 # Added by Antigravity IDE
 # Added by Antigravity CLI installer
