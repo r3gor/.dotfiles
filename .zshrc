@@ -55,7 +55,7 @@ export ZVM_VI_EDITOR=nvim
 export ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BLINKING_BEAM
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 bindkey '^ ' autosuggest-accept
-. "$HOME/.atuin/bin/env"
+[ -f "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
 zvm_vi_yank () {
   zvm_yank
   printf %s "${CUTBUFFER}" | xclip -sel c
