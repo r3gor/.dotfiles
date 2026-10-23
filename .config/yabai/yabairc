@@ -4,6 +4,11 @@
 # las siguientes ventanas. alt-shift-t / alt-shift-f pasan todo el Space.
 # Los atajos viven en Hammerspoon (~/.hammerspoon/yabai.lua).
 
+# Scripting addition: solo carga con SIP parcialmente desactivado y la regla
+# de sudoers para yabai --load-sa; con SIP activo, sudo -n falla sin bloquear.
+yabai -m signal --add event=dock_did_restart action="sudo -n yabai --load-sa"
+sudo -n yabai --load-sa 2>/dev/null
+
 yabai -m config focus_follows_mouse off
 yabai -m config mouse_follows_focus off
 yabai -m config window_origin_display focused

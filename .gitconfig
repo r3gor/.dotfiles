@@ -34,3 +34,5 @@
 	cmd = flatpak run org.gnome.meld \"$LOCAL\" \"$REMOTE\"
 [mergetool "meld"]
 	cmd = flatpak run org.gnome.meld \"$LOCAL\" \"$BASE\" \"$REMOTE\" --output \"$MERGED\"
+[includeIf "gitdir:~/falabella/"]
+	path = /Users/rogrp/.gitconfig-falabella

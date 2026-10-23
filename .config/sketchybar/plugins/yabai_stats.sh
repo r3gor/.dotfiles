@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CPU siempre visible (gris si va bien). Disco y RAM solo si piden atención (>= 70 %).
+# CPU y RAM siempre visibles (icono gris si van bien). Disco solo si pide atención (>= 70 %).
 # Ámbar desde 70 %, rojo desde 90 %, solo en el icono; el número va en blanco. Un solo script para los tres, así el
 # separador "|" se oculta cuando no queda ninguno visible.
 
@@ -26,6 +26,6 @@ stat() { # item valor icono [always]
 }
 stat cpu "$cpu" "$ICON_CPU" always
 stat storage "$disk" "$ICON_STORAGE"
-stat memory "$ram" "$ICON_MEMORY"
+stat memory "$ram" "$ICON_MEMORY" always
 
 sketchybar "${args[@]}" --set right_separator drawing="$any"
